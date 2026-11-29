@@ -48,6 +48,7 @@ A companion pack for **FS25 Realistic Livestock (RM)** that adds **13 new cow br
 - **Water Buffalo** models bundled and remapped through the pack atlases. Buffalo bulls and bull calves have male bodies (bare‑skin groin, scrotum and sheath).
 - **Brahman** (Beans and Alpacas DLC) — fitted into the pack's model slots, with male bodies for bulls and bull calves.
 - **Coats kept on update** — animals from an older version of the pack, or from plain RLRM, keep their coat.
+- **Cattle in trailers** — animals in a livestock trailer look as they do in the pen: their own coat, size, body, horns, collar and ear tags. The game drew every pack animal in a trailer as its stock posed model, with a zoomed‑in corner of the stock texture.
 - **Lighter on performance** — the small accessories stop being drawn sooner (the printing on the tags from 20 m, collar tags and bum ID tiles from 30 m, ear tag pieces and the collar's buckle and sensor from 50 m), and none of those small parts casts a shadow any more (the collar strap still does).
 
 ## Breed value calibration
@@ -108,14 +109,15 @@ Every cattle breed, base breeds included, sells on a **per‑kg ladder** by mark
 | Simmental | Simmental | 3.90 | 3978 | 2713 |
 | Premium native | Angus, Red Angus, Hereford | 3.80 | 3489 / 3489 / 2907 | 2315 / 2315 / 2233 |
 | Native | Shorthorn, Highland, Belted Galloway, Irish Moiled | 3.60 | 3305 / 3488 / 2570 / 2754 | 2349 / 2272 / 1805 / 1945 |
-| Dairy | Holstein, Red Holstein, Ayrshire, Swiss Brown, Shorthorn Milkers | 3.20 | 2122 – 2937 | 2001 – 2359 |
-| Light dairy | Jersey, Guernsey, Kerry | 2.70 | 1653 – 1927 | 1381 – 1532 |
+| Dairy | Holstein, Red Holstein, Ayrshire, Swiss Brown, Shorthorn Milkers | 3.20 | 2122 – 2937 | 1538 – 1814 |
+| Light dairy | Jersey, Guernsey, Kerry | 2.70 | 1653 – 1927 | 1062 – 1178 |
 
-- **By age:** calves and weanlings fetch the most per kg (continental / British Blue weanlings a little more), 20–28 months is the finishing window the ladder is set on, over‑30‑month cattle are discounted and old culls fetch the least (about 75 % of the finished price per kg for beef breeds).
-- **Dairy cows** keep a premium while they're productive (heifers and cows in milk, about 4.16 €/kg at 24–36 months) and drop to cull value by 72 months (2.24 €/kg). Dairy bull calves are cheap, and Jersey / Guernsey / Kerry bull calves are nearly worthless.
+- **By age:** calves and weanlings fetch the most per kg (continental / British Blue weanlings a little more, and weanling heifers a little under weanling bulls), 20–28 months is the finishing window the ladder is set on, over‑30‑month cattle are discounted and old culls fetch the least (about 85 % of the finished price per kg for beef cows, 75 % for beef bulls and steers).
+- **Dairy cows** have no premium of their own from 18 months: RLRM's +25 % in calf and +15 % in milk carry their value, so an in‑calf Holstein heifer sells for about 2,040 and a cow in milk for about 2,160. Culls fetch about 92 % of the finished price per kg (2.94 €/kg from 72 months). Dairy bull calves are cheap, and Jersey / Guernsey / Kerry bull calves are nearly worthless (a few tens until they're weaned).
 - **Entire bulls** are priced like steers less RLRM's +15 % steer bonus.
-- **Heavy beef animals** (the heavy body model) sell as top quality: they're paid in full for every kg over their breed's normal weight, plus 15 % more per kg. That works out at about +26 % value for an animal 10 % over.
-- **Pedigree bulls** (entire, 24 months or older, Very Good overall genetics or better, and about 1 in 4 of those has the type for it, fixed per bull by his ID: the pedigree model, without a monitor collar) sell as breeding stock. That's ×1.5 at Very Good, rising to ×3 at the best genetics, on top of RLRM's own meat‑quality bonus. The premium is full until 7 years old and fades out by 11. A 36‑month Charolais goes from about 3,200 commercial to 6,800 (Very Good), 13,900 (Extremely Good) and 16,600 (best).
+- **Heavy beef animals** (the heavy body model, 8 % or more over their breed's normal weight, steers and bulls alike) sell as top quality: they're paid in full for every kg over their breed's normal weight, plus 15 % more per kg. That works out at about +26 % value for an animal 10 % over. Only weight the animal keeps counts, for the heavy body as well as the price: one standing heavier than RLRM will hold it (dealer stock often does, and loses the extra within a few days in the pen) is judged and priced on the weight it settles at.
+- **Pedigree bulls** (entire, 24 months or older, Very Good overall genetics or better, and about 1 in 4 of those has the type for it, fixed per bull by his ID: the pedigree model, without a monitor collar) sell as breeding stock. That's ×1.5 at Very Good, rising to ×2 at the best genetics, on top of RLRM's own meat‑quality bonus. The premium is full until 7 years old and fades out by 11. A 36‑month Charolais goes from about 3,200 commercial to 6,800 (Very Good), 9,900 (Extremely Good) and 11,100 (best).
+- The ladder and age factors are checked against Irish 2026 mart and factory prices (per kg liveweight): calves, weanlings, stores, finished cattle, dairy heifers, culls and pedigree bulls.
 - Transport cost is unchanged (cow 200 / bull 500).
 - The heavy and pedigree premiums are set in `Script/CowVariants.lua` (`CONFIG.prices`).
 
@@ -143,6 +145,19 @@ Every cattle breed, base breeds included, sells on a **per‑kg ladder** by mark
 - `cowVariantsYoung` — list every animal under 12 months: the model slot it shows and the one it belongs on.
 
 ## Changelog
+
+### 1.2.1.0
+**Fixed**
+- Cattle in livestock trailers now look as they do in the pen: their own coat, size, body, horns, collar and ear tags. Before, every pack animal showed the stock posed model with a zoomed‑in corner of the stock texture.
+
+**Prices** (checked against Irish 2026 mart and factory prices)
+- Dairy cows no longer get a premium of their own from 18 months on top of RLRM's in‑calf and in‑milk bonuses: an in‑calf Holstein heifer now sells for about 2,040 and a cow in milk for about 2,160.
+- Cull cows fetch more: about 85 % of the finished price per kg for beef cows and 92 % for dairy cows.
+- Weanling heifers sell a little under weanling bulls per kg, as at the marts.
+- Jersey, Guernsey and Kerry bull calves are nearly worthless until they're weaned.
+- Pedigree bulls with the best genetics are now worth ×2, not ×3.
+- Heavy beef steers need 8 % over their breed's weight, the same as bulls (was 4 %).
+- The heavy premium and the heavy body now go by the weight an animal settles at. Dealer stock that's only heavy for now (it loses the extra within a few days in the pen) is priced and shown as normal.
 
 ### 1.2.0.0
 **New**

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="107">
 	<author>Con_Gan</author>
-	<version>1.2.0.0</version>
+	<version>1.2.1.0</version>
 	<title>
 		<en>Cow Breeds Pack for RLRM</en>
 		<de>Rinderrassen-Paket für RLRM</de>
@@ -19,6 +19,7 @@ For these and the base breeds (Holstein, Brown Swiss, Angus, Hereford, Limousin,
 - Per-breed horns, a monitor collar showing the animal's ID, Irish or UK ear tags (console: cowEarTags IE / UK), and spray marks and bum IDs fitted to each body
 - Male water buffalo and Brahman bodies (Brahman needs the Beans and Alpacas DLC)
 - Sale prices per kg by age, weight and quality
+- Cattle in livestock trailers look as they do in the pen
 
 Animals in saves from older versions keep their breed and coat.
 
@@ -35,6 +36,7 @@ Fuer diese und die Basisrassen (Holstein, Braunvieh, Angus, Hereford, Limousin, 
 - Rassentypische Hoerner, ein Sensor-Halsband mit der Tiernummer, irische oder britische Ohrmarken (Konsole: cowEarTags IE / UK) sowie an jeden Koerper angepasste Spruehmarkierungen und Nummern am Hinterteil
 - Maennliche Wasserbueffel- und Brahman-Koerper (Brahman benoetigt das Beans and Alpacas DLC)
 - Verkaufspreise pro kg nach Alter, Gewicht und Qualitaet
+- Rinder im Viehanhaenger sehen aus wie im Stall
 
 Tiere in Spielstaenden aus aelteren Versionen behalten ihre Rasse und ihr Fell.
 

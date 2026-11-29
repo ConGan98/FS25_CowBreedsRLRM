@@ -179,8 +179,11 @@ CowVariants.CONFIG = {
         slots = { [-1] = 13, [1] = 15, [2] = 23 },
         baseSlots = { [7] = true },
         -- RLRM weight against what the breed weighs at that age (CowVariants.expectedWeight's band):
-        -- lean below leanBelow x its low end, heavy from heavyFrom x its high end (steers finish sooner)
-        weight = { leanBelow = 0.92, heavyFrom = 1.08, steerHeavyFrom = 1.04 },
+        -- lean below leanBelow x its low end, heavy from heavyFrom x its high end. Steers have the same
+        -- line: a well-fed steer of average genetics settles about 6 % over his target (growth against
+        -- RLRM's hourly pull-down; in 1.4.3 on every days-per-month setting, in 1.4.2 at 1 day a month),
+        -- so a lower line made every such steer heavy (2026-11-29, blender/sim_cattle_weight_dpp.py)
+        weight = { leanBelow = 0.92, heavyFrom = 1.08, steerHeavyFrom = 1.08 },
         -- where cattleAngusBull.i3d had the collar and bum ID, at the stock size (x the size of the slot)
         bullAccessories = {
             monitor = { t = { 0.195, 0.291, 0 }, r = { 22.774, 90, 0 }, s = { 1.5, 1.1, 1 } },
@@ -225,8 +228,9 @@ CowVariants.CONFIG = {
     prices = {
         -- a pedigree bull sells as breeding stock: x atMin at Very Good overall genetics (0.8), up to
         -- x atMax at the best (1.0), on top of RLRM's own meat-quality term (about +35% / +70% there);
-        -- the full premium until fullUntil months, none by endAge (RLRM's last breeding month for a bull)
-        pedigree = { atMin = 1.5, atMax = 3.0, fullUntil = 84, endAge = 132 },
+        -- the full premium until fullUntil months, none by endAge (RLRM's last breeding month for a bull).
+        -- atMax 2: the best bull about twice a Very Good one, as at real Irish society sales (2026)
+        pedigree = { atMin = 1.5, atMax = 2.0, fullUntil = 84, endAge = 132 },
         -- a beef animal on the heavy model is paid for every kg over its breed's band (RLRM's weight
         -- term only pays ~40% of a kg, so weightExponent tops it up) and grade more per kg
         heavy = { grade = 0.15, weightExponent = 0.6 },
@@ -333,7 +337,35 @@ function CowVariants.expectedWeight(animal, subType)
 end
 
 
---- lean / normal / heavy: RLRM weight against what the breed weighs at the animal's age.
+--- The weight RLRM's growth will hold this animal at: its weight, or less when it's over what it settles
+--- at. RLRM pulls anything over the animal's own target (Animal.new: the breed's, moved by its metabolism
+--- gene) back down every hour against its growth (Animal:updateWeight), so a well-fed grown animal sits a
+--- little over that target - most for a steer, about 6 % - and in 1.4.3 the same on every days-per-month
+--- setting. A dealer animal spawns on a straight line for age (no 0.6 for cows, +-15 %), so an adult can
+--- stand up to ~1.3x its breed's weight there and drops the rest within a day or two in the pen.
+function CowVariants.settledWeight(animal, subType)
+    local weight = animal.weight
+    local target = animal.targetWeight or subType.targetWeight
+    if weight <= target then return weight end
+
+    local adultMonth = (subType.reproductionMinAgeMonth or 12) * 1.5
+    local growth = ((target - (subType.minWeight or 0)) / adultMonth) / 24
+        * (animal.gender == "female" and 0.6 or 1.0) * (1 + (adultMonth - (animal.age or 0)) / 75)
+    if growth <= 0 then return target end                  -- old enough that RLRM takes weight off
+    local metabolism = animal.genetics ~= nil and animal.genetics.metabolism or 1
+    growth = growth * metabolism * (animal.isCastrated and 1.15 or 1.0)
+    -- the hourly pull-down is (weight - target) / (metabolism * 25 [* days per month]) against an hourly
+    -- growth [/ days per month]: they meet at target + growth * metabolism * 25 (well fed, no milking slow-down)
+    return math.min(weight, target + growth * metabolism * 25)
+end
+
+
+--- lean / normal / heavy against what the breed weighs at the animal's age: lean on its weight now, heavy
+--- on the weight it settles at (CowVariants.settledWeight) - so a dealer animal that's only heavy for now
+--- has the normal body at the dealer and keeps it while it loses the extra in the pen. (Lean stays on the
+--- weight now: an animal with a poor metabolism gene settles well under its breed, and shouldn't look lean
+--- before it is.) Leaves the band and the settled weight on the animal (cvWeightBand, cvSettledWeight) for
+--- priceFactor and the console.
 function CowVariants.weightLevel(animal)
     local cfg = CowVariants.CONFIG.beef.weight
     local ok, subType = pcall(animal.getSubType, animal)
@@ -341,15 +373,17 @@ function CowVariants.weightLevel(animal)
 
     local low, high = CowVariants.expectedWeight(animal, subType)
     if low <= 0 then return "normal" end
-    animal.cvWeightBand = { low, high }
+    local settled = CowVariants.settledWeight(animal, subType)
+    animal.cvWeightBand, animal.cvSettledWeight = { low, high }, settled
     if animal.weight < low * cfg.leanBelow then return "lean" end
-    if animal.weight >= high * (animal.isCastrated and cfg.steerHeavyFrom or cfg.heavyFrom) then return "heavy" end
+    if settled >= high * (animal.isCastrated and cfg.steerHeavyFrom or cfg.heavyFrom) then return "heavy" end
     return "normal"
 end
 
 
 --- What RLRM's sale value is multiplied by: a pedigree bull's breeding value, a heavy beef animal's
---- weight and grade premium, 1 for everything else.
+--- weight and grade premium, 1 for everything else. Heavy is judged and paid on the weight the animal
+--- settles at (CowVariants.weightLevel), so a dealer animal that's only heavy for now isn't paid for it.
 function CowVariants.priceFactor(animal)
     local cfg = CowVariants.CONFIG.prices
     if animal.animalTypeIndex ~= AnimalType.COW or cfg.skipBreeds[animal.breed or ""] then return 1 end
@@ -363,7 +397,7 @@ function CowVariants.priceFactor(animal)
 
     if CowVariants.beefBreed(animal) ~= nil and CowVariants.weightLevel(animal) == "heavy" then
         local h = cfg.heavy
-        return (1 + h.grade) * (animal.weight / animal.cvWeightBand[2]) ^ h.weightExponent
+        return (1 + h.grade) * (animal.cvSettledWeight / animal.cvWeightBand[2]) ^ h.weightExponent
     end
     return 1
 end
@@ -1431,19 +1465,21 @@ function CowVariants:consoleCommandVariants()
 end
 
 
---- Console: every beef animal's weight against its breed's weight for its age, and the level shown.
+--- Console: every beef animal's weight (and what it settles at) against its breed's weight for its age,
+--- and the level shown.
 function CowVariants:consoleCommandWeights()
     local lines = {}
     forEachCow(function(animal)
         local beef = CowVariants.beefBreed(animal)
         if beef == nil or animal.visualAnimal == nil then return end
-        animal.cvWeightBand = nil
+        animal.cvWeightBand, animal.cvSettledWeight = nil, nil
         local level = CowVariants.weightLevel(animal)
         local band = animal.cvWeightBand or { 0, 0 }
         local calfStep = CowVariants.calfStep(animal)
         local step = calfStep ~= nil and string.format("calf %d", calfStep) or string.format("step %+d", CowVariants.beefStep(animal))
-        table.insert(lines, string.format("  %-20s %-6s %3dm %7.1f kg  normal %4.0f-%4.0f kg  %-6s %-7s slot %s  value x%.2f",
-            tostring(animal.breed), tostring(animal.gender), animal.age or 0, animal.weight or 0, band[1], band[2],
+        table.insert(lines, string.format("  %-20s %-6s %3dm %7.1f kg (settles %7.1f)  normal %4.0f-%4.0f kg  %-6s %-7s slot %s  value x%.2f",
+            tostring(animal.breed), tostring(animal.gender), animal.age or 0, animal.weight or 0,
+            animal.cvSettledWeight or animal.weight or 0, band[1], band[2],
             level, step, tostring(animal.visualAnimalIndex), CowVariants.priceFactor(animal)))
     end)
     table.sort(lines)
