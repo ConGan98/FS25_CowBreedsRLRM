@@ -21,6 +21,7 @@
     <File fileId="14" filename="../holstein/cattleHolstein_diffuse.dds"/>
     <File fileId="15" filename="../holstein/cattleHolstein_diffuse.dds"/>
     <File fileId="16" filename="cattleCalfDairyParts_diffuse.dds"/>
+    <File fileId="17" filename="$dataS/character/animals/domesticated/cow/highland/cattleHighland_alpha.dds"/>
   </Files>
 
 
@@ -73,6 +74,15 @@
       <Texture fileId="16"/>
       <Normalmap fileId="12"/>
       <Glossmap fileId="13"/>
+      <CustomParameter name="mirrorScaleAndOffsetUV" value="1 1 0 0"/>
+      <CustomParameter name="atlasInvSizeAndOffsetUV" value="0.5 0.5 0 0.5"/>
+      <CustomParameter name="dirt" value="0 20 20"/>
+    </Material>
+    <Material name="cattleGalloway_hair_mat" materialId="12" customShaderId="4" customShaderVariation="sssSpecularDirt_alphaMapSecondUV">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="alphaMap" fileId="17"/>
       <CustomParameter name="mirrorScaleAndOffsetUV" value="1 1 0 0"/>
       <CustomParameter name="atlasInvSizeAndOffsetUV" value="0.5 0.5 0 0.5"/>
       <CustomParameter name="dirt" value="0 20 20"/>
@@ -137,6 +147,9 @@
 <Shape name="D_mainHair" shapeId="48" clipDistance="300" nodeId="231" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="52 51" materialIds="10"/>
 <Shape name="D_mainHair_reverse" shapeId="49" clipDistance="300" nodeId="232" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="51 52" materialIds="10"/>
 </TransformGroup>
+<Shape name="C_M_baby_native_hair" shapeId="50" clipDistance="30" nodeId="233" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="46 47 48 49 50 51 52 53 56 57 123 124 167 168 169 170 171 172 173 174 175 176 177 178 180 181 182 183 185 186 187 188 189 190 191 192 193 194 179" materialIds="12"/>
+<Shape name="C_M_baby_steer_native_hair" shapeId="51" clipDistance="30" nodeId="234" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="46 47 48 49 50 51 52 53 56 57 123 124 167 168 169 170 171 172 173 174 175 176 177 178 180 181 182 183 185 186 187 188 189 190 191 192 193 194 179" materialIds="12"/>
+      <Shape name="C_baby_hair" shapeId="52" clipDistance="30" nodeId="235" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="46 47 48 49 50 51 52 53 56 57 123 124 167 168 169 170 171 172 173 174 175 176 177 178 180 181 182 183 185 186 187 188 189 190 191 192 193 194 179" materialIds="12"/>
     </TransformGroup>
     <TransformGroup name="calfSkeleton" nodeId="44">
       <TransformGroup name="calf_root_skin_jnt" nodeId="45">

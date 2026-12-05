@@ -77,7 +77,7 @@
 					</textureIndexes>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<buyPrice>
 				<key ageMonth="0" value="200"/>
 				<key ageMonth="24" value="2400"/>
@@ -159,7 +159,7 @@
 						<value>2</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="12" visualAnimalIndex="2" image="images/store_cowRedHolstein.dds" canBeBought="false" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="12" visualAnimalIndex="2" image="images/store_cowRedHolsteinBull.dds" canBeBought="false" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -169,7 +169,7 @@
 						<value>4</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="2" image="images/store_cowRedHolstein.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="2" image="images/store_cowRedHolsteinBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -279,7 +279,7 @@
 					</textureIndexes>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<buyPrice>
 				<key ageMonth="0" value="200"/>
 				<key ageMonth="24" value="2200"/>
@@ -360,7 +360,7 @@
 						<value>5</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="12" visualAnimalIndex="2" image="images/store_Ayrshire.dds" canBeBought="false" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="12" visualAnimalIndex="2" image="images/store_AyrshireBull.dds" canBeBought="false" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -370,7 +370,7 @@
 						<value>6</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="2" image="images/store_Ayrshire.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="2" image="images/store_AyrshireBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -476,7 +476,7 @@
 					</textureIndexes>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<buyPrice>
 				<key ageMonth="0" value="191"/>
 				<key ageMonth="24" value="2100"/>
@@ -556,7 +556,7 @@
 						<value>14</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="12" visualAnimalIndex="2" image="images/store_cowKerry.dds" canBeBought="false" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="12" visualAnimalIndex="2" image="images/store_cowKerryBull.dds" canBeBought="false" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -565,7 +565,7 @@
 						<value>14</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="2" image="images/store_cowKerry.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="2" image="images/store_cowKerryBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -675,7 +675,7 @@
 					</textureIndexes>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<buyPrice>
 				<key ageMonth="0" value="220"/>
 				<key ageMonth="24" value="2400"/>
@@ -757,7 +757,7 @@
 						<value>15</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="12" visualAnimalIndex="2" image="images/store_cowShorthornMilk.dds" canBeBought="false" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="12" visualAnimalIndex="2" image="images/store_cowShorthornMilkBull.dds" canBeBought="false" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -767,7 +767,7 @@
 						<value>16</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="2" image="images/store_cowShorthornMilk.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="2" image="images/store_cowShorthornMilkBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -877,7 +877,7 @@
 					</textureIndexes>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<buyPrice>
 				<key ageMonth="0" value="200"/>
 				<key ageMonth="24" value="2200"/>
@@ -969,7 +969,7 @@
 						<value>8</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="2" image="images/store_cowJersey.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="2" image="images/store_cowJerseyBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -1080,7 +1080,7 @@
 					</textureIndexes>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<buyPrice>
 				<key ageMonth="0" value="200"/>
 				<key ageMonth="24" value="2200"/>
@@ -1171,7 +1171,7 @@
 						<value>2</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="2" image="images/store_cowGuernsey.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="2" image="images/store_cowGuernseyBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -1278,7 +1278,7 @@
 					</textureIndexes>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<buyPrice>
 				<key ageMonth="0" value="319"/>
 				<key ageMonth="24" value="3400"/>
@@ -1358,7 +1358,7 @@
 						<value>3</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="12" visualAnimalIndex="7" image="images/store_cowCharolais.dds" canBeBought="false" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="12" visualAnimalIndex="7" image="images/store_cowCharolaisBull.dds" canBeBought="false" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -1367,7 +1367,7 @@
 						<value>3</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowCharolais.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowCharolaisBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -1472,7 +1472,7 @@
 					</textureIndexes>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<buyPrice>
 				<key ageMonth="0" value="281"/>
 				<key ageMonth="24" value="3000"/>
@@ -1560,7 +1560,7 @@
 						<value>8</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowRedAngus.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowRedAngusBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -1669,7 +1669,7 @@
 					</textureIndexes>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<buyPrice>
 				<key ageMonth="0" value="292"/>
 				<key ageMonth="24" value="2600"/>
@@ -1760,7 +1760,7 @@
 						<value>15</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowShorthorn.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowShorthornBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -1870,7 +1870,7 @@
 					</textureIndexes>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<buyPrice>
 				<key ageMonth="0" value="225"/>
 				<key ageMonth="24" value="2400"/>
@@ -1961,7 +1961,7 @@
 						<value>16</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowIrishMoiled.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowIrishMoiledBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -2071,7 +2071,7 @@
 					</textureIndexes>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<buyPrice>
 				<key ageMonth="0" value="319"/>
 				<key ageMonth="24" value="3400"/>
@@ -2163,7 +2163,7 @@
 						<value>14</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowBritishBlue.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowBritishBlueBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -2269,7 +2269,7 @@
 					</textureIndexes>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<buyPrice>
 				<key ageMonth="0" value="234"/>
 				<key ageMonth="24" value="2500"/>
@@ -2347,7 +2347,7 @@
 						<value>6</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="12" visualAnimalIndex="7" image="images/store_cowBeltedGalloway.dds" canBeBought="false" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="12" visualAnimalIndex="7" image="images/store_cowBeltedGallowayBull.dds" canBeBought="false" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -2356,7 +2356,7 @@
 						<value>6</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowBeltedGalloway.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowBeltedGallowayBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -2461,7 +2461,7 @@
 					</textureIndexes>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<buyPrice>
 				<key ageMonth="0" value="272"/>
 				<key ageMonth="24" value="2900"/>
@@ -2539,7 +2539,7 @@
 						<value>7</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="12" visualAnimalIndex="7" image="images/store_cowSimental.dds" canBeBought="false" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="12" visualAnimalIndex="7" image="images/store_cowSimentalBull.dds" canBeBought="false" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -2548,7 +2548,7 @@
 						<value>7</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowSimental.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowSimentalBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -3045,7 +3045,7 @@
 						<value>13</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowHereford.dds" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="7" image="images/store_cowHerefordBull.dds" monitor="0|0|0|0|0|0|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" noseRing="0|0|0|0|0|0|0|0|0|7" bumId="0|0|0|6" marker="0|0|0|7">
 					<textureIndexes>
 						<value>1</value>
 						<value>12</value>
@@ -3128,7 +3128,7 @@
 					</textureIndexes>
 				</visual>
 			</visuals>
-			<reproduction minAgeMonth="12" durationMonth="10" minHealthFactor="0.75"/>
+			<reproduction minAgeMonth="12" durationMonth="9" minHealthFactor="0.75"/>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.2"/>
 			<buyPrice>
 				<key ageMonth="0" value="300"/>
@@ -3214,7 +3214,7 @@
 						<value>4</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="12" visualAnimalIndex="21" name="$l10n_animal_visual_adult" image="$dataS/character/animals/domesticated/cow/store_highlandCattle.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|6" noseRing="0|0|0|0|0|0|0|0|0|7">
+				<visual minAge="12" visualAnimalIndex="21" name="$l10n_animal_visual_adult" image="images/store_cowHighlandBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|6" noseRing="0|0|0|0|0|0|0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>
@@ -3226,7 +3226,7 @@
 						<value>4</value>
 					</textureIndexes>
 				</visual>
-				<visual minAge="18" visualAnimalIndex="21" name="$l10n_animal_visual_adult" image="$dataS/character/animals/domesticated/cow/store_highlandCattle.png" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|6" noseRing="0|0|0|0|0|0|0|0|0|7">
+				<visual minAge="18" visualAnimalIndex="21" name="$l10n_animal_visual_adult" image="images/store_cowHighlandBull.dds" canBeBought="true" monitor="0|0|0|0|0|0|0|0|0|1|0|1" earTagLeft="0|0|0|0|0|0|0|0|0|1|0|0" earTagRight="0|0|0|0|0|0|0|0|0|2|0|0" marker="0|0|0|6" noseRing="0|0|0|0|0|0|0|0|0|7">
 					<description>$l10n_animal_descriptionBullFeed</description>
 					<description>$l10n_animal_descriptionWater</description>
 					<description>$l10n_animal_descriptionMature</description>

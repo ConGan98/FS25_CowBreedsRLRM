@@ -13,7 +13,7 @@ A companion pack for **FS25 Realistic Livestock (RM)** that adds **13 new cow br
 > **Map compatibility.** This pack replaces the game's cow husbandry configuration, so it will **not** work alongside maps that add their **own** extra cow breeds. It is **not compatible with Le Mechet** (its Charolaise / Simmental / Montbeliarde / Vosgienne breeds will not load), and the same likely applies to other breed‑adding maps. It **is** compatible with **Witcombe Park**.
 
 ## Requires
-- **[FS25_RealisticLivestockRM](https://github.com/rittermod/FS25_RealisticLivestockRM)** — required. Tested against v1.4.2.0.
+- **[FS25_RealisticLivestockRM](https://github.com/rittermod/FS25_RealisticLivestockRM)** — required. Tested against v1.4.3.0.
 - **Beans and Alpacas DLC** — only for the Brahman; everything else works without it.
 
 ## The breeds
@@ -44,11 +44,13 @@ A companion pack for **FS25 Realistic Livestock (RM)** that adds **13 new cow br
 - **Monitor collar** — a GEA‑style activity collar with the animal's last four ID digits on its tags, fitted to every adult body. Pedigree bulls and heavy adult bulls go without (the monitor still works). Monitors applied with "apply to all" show straight away.
 - **Ear tags** — an Irish or UK style official number tag in the left ear and a name tag in the right. Switch with the console command `cowEarTags IE` or `cowEarTags UK`; the choice is saved.
 - **Spray marks and bum IDs** fitted to each body's back and rump.
+- **Long coat on Belted Galloway and Irish Moiled** — a long, shaggy coat of hair on every body, from newborn calves to pedigree bulls. Adults wear a lighter version from 10 m away.
+- **Shop icons** — each pack breed has its own icons for the cow, the bull, the calf and the newborn (Highland: the bull), rendered from the pack's own models with their coats and horns.
 - **Custom Highland** textures and models (adult, kid, baby, plus bull variants).
 - **Water Buffalo** models bundled and remapped through the pack atlases. Buffalo bulls and bull calves have male bodies (bare‑skin groin, scrotum and sheath).
 - **Brahman** (Beans and Alpacas DLC) — fitted into the pack's model slots, with male bodies for bulls and bull calves.
 - **Coats kept on update** — animals from an older version of the pack, or from plain RLRM, keep their coat.
-- **Cattle in trailers** — animals in a livestock trailer look as they do in the pen: their own coat, size, body, horns, collar and ear tags. The game drew every pack animal in a trailer as its stock posed model, with a zoomed‑in corner of the stock texture.
+- **Cattle in trailers** — animals in a livestock trailer look as they do in the pen: their own coat, size, body, horns, collar and ear tags, standing in an idle pose and drawn no bigger than the stock adult so they fit the trailer. The game drew every pack animal in a trailer as its stock posed model, with a zoomed‑in corner of the stock texture.
 - **Lighter on performance** — the small accessories stop being drawn sooner (the printing on the tags from 20 m, collar tags and bum ID tiles from 30 m, ear tag pieces and the collar's buckle and sensor from 50 m), and none of those small parts casts a shadow any more (the collar strap still does).
 
 ## Breed value calibration
@@ -115,7 +117,7 @@ Every cattle breed, base breeds included, sells on a **per‑kg ladder** by mark
 - **By age:** calves and weanlings fetch the most per kg (continental / British Blue weanlings a little more, and weanling heifers a little under weanling bulls), 20–28 months is the finishing window the ladder is set on, over‑30‑month cattle are discounted and old culls fetch the least (about 85 % of the finished price per kg for beef cows, 75 % for beef bulls and steers).
 - **Dairy cows** have no premium of their own from 18 months: RLRM's +25 % in calf and +15 % in milk carry their value, so an in‑calf Holstein heifer sells for about 2,040 and a cow in milk for about 2,160. Culls fetch about 92 % of the finished price per kg (2.94 €/kg from 72 months). Dairy bull calves are cheap, and Jersey / Guernsey / Kerry bull calves are nearly worthless (a few tens until they're weaned).
 - **Entire bulls** are priced like steers less RLRM's +15 % steer bonus.
-- **Heavy beef animals** (the heavy body model, 8 % or more over their breed's normal weight, steers and bulls alike) sell as top quality: they're paid in full for every kg over their breed's normal weight, plus 15 % more per kg. That works out at about +26 % value for an animal 10 % over. Only weight the animal keeps counts, for the heavy body as well as the price: one standing heavier than RLRM will hold it (dealer stock often does, and loses the extra within a few days in the pen) is judged and priced on the weight it settles at.
+- **Heavy beef animals** (the heavy body model, 8 % or more over their breed's normal weight, steers and bulls alike) sell as top quality: they're paid in full for every kg over their breed's normal weight, plus 15 % more per kg. That works out at about +26 % value for an animal 10 % over. The premium stops growing at 30 % over (×1.34), about where the best metabolism genes settle a grown animal: those genes also grow a calf more than twice as fast, and RLRM already pays for them. Only weight the animal keeps counts, for the heavy body as well as the price: one standing heavier than RLRM will hold it (dealer stock often does, and loses the extra within a few days in the pen) is judged and priced on the weight it settles at. A growing animal's normal weight runs to what it weighs by the end of its current month (RLRM counts age in whole months but grows animals every hour), so a well‑fed calf of average genetics is never heavy.
 - **Pedigree bulls** (entire, 24 months or older, Very Good overall genetics or better, and about 1 in 4 of those has the type for it, fixed per bull by his ID: the pedigree model, without a monitor collar) sell as breeding stock. That's ×1.5 at Very Good, rising to ×2 at the best genetics, on top of RLRM's own meat‑quality bonus. The premium is full until 7 years old and fades out by 11. A 36‑month Charolais goes from about 3,200 commercial to 6,800 (Very Good), 9,900 (Extremely Good) and 11,100 (best).
 - The ladder and age factors are checked against Irish 2026 mart and factory prices (per kg liveweight): calves, weanlings, stores, finished cattle, dairy heifers, culls and pedigree bulls.
 - Transport cost is unchanged (cow 200 / bull 500).
@@ -143,8 +145,26 @@ Every cattle breed, base breeds included, sells on a **per‑kg ladder** by mark
 - `cowVariants` — re‑check every adult's body and parts and report the counts.
 - `cowVariantsWeights` — list every beef animal's weight against its breed's, and the body it shows.
 - `cowVariantsYoung` — list every animal under 12 months: the model slot it shows and the one it belongs on.
+- `cowTrailerFit [0.5–2 | off]` — how big cattle in trailers may be drawn, for the session: 1 (the default) is no bigger than the stock adult, 1.05 up to 5 % over it, `off` full size. With no value it reports how many are drawn smaller.
 
 ## Changelog
+
+### 1.3.0.0
+**Added**
+- Belted Galloway and Irish Moiled have a long, shaggy coat, on every body from newborn calves to pedigree bulls. Adults wear a lighter version from 10 m away.
+- New shop icons for every pack breed, rendered from the pack's own models with their coats and horns. Bulls now have their own icon instead of the cow's, Highland bulls included.
+
+**Fixed**
+- Cattle in livestock trailers stood in a T‑pose, and the bigger bodies (pedigree, heavy and tall beef) poked through the trailer's walls and roof. They now stand in an idle pose and are drawn no bigger than the stock adult; the console command `cowTrailerFit` changes that for the session.
+
+**Changed**
+- The pack's cattle breeds now calve after 9 months instead of 10, as RLRM 1.4.3.0's own cattle do. Pregnancies already under way keep their due date.
+- Tested against RLRM 1.4.3.0.
+
+**Prices**
+- Well‑fed calves of average genetics were priced as heavy for most of every month (up to ×2.3 in their first month), and beef calves of 6–12 months could show the heavy body. RLRM counts age in whole months but grows animals every hour, so a calf's normal weight now runs to what it weighs by the end of its month.
+- The heavy premium stops growing at 30 % over the breed's weight (×1.34). The best metabolism genes grow a calf more than twice as fast, and RLRM already pays for them, so a top‑genetics herd's calves were selling for about twice what they should.
+- In existing saves calves are worth less after this update (heavy adults with the best genes up to about 9 % less too), and some beef calves of 6–12 months change from the heavy body to the normal one.
 
 ### 1.2.1.0
 **Fixed**

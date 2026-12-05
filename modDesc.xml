@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="107">
 	<author>Con_Gan</author>
-	<version>1.2.1.0</version>
+	<version>1.3.0.0</version>
 	<title>
 		<en>Cow Breeds Pack for RLRM</en>
 		<de>Rinderrassen-Paket für RLRM</de>
@@ -11,6 +11,8 @@
 
 Dairy: Red Holstein, Ayrshire, Jersey, Guernsey, Kerry, Shorthorn Milkers.
 Beef: Red Angus, Charolais, Shorthorn, Irish Moiled, British Blue, Belted Galloway, Simmental.
+
+Belted Galloway and Irish Moiled have a long, shaggy coat, and the pack's breeds have new shop icons, with their own icon for bulls.
 
 For these and the base breeds (Holstein, Brown Swiss, Angus, Hereford, Limousin, Highland):
 - Bull, steer and calf bodies, sized by breed, with lean / normal / heavy builds that follow each animal's weight
@@ -23,11 +25,13 @@ For these and the base breeds (Holstein, Brown Swiss, Angus, Hereford, Limousin,
 
 Animals in saves from older versions keep their breed and coat.
 
-Requires Realistic Livestock - Ritter version (FS25_RealisticLivestockRM), tested with 1.4.2.0.]]></en>
+Requires Realistic Livestock - Ritter version (FS25_RealisticLivestockRM), tested with 1.4.3.0.]]></en>
 		<de><![CDATA[Fuegt 13 neue Rinderrassen mit Texturvariationen zu Realistic Livestock RM hinzu.
 
 Milch: Red Holstein, Ayrshire, Jersey, Guernsey, Kerry, Shorthorn Milkers.
 Fleisch: Red Angus, Charolais, Shorthorn, Irish Moiled, British Blue, Belted Galloway, Simmental.
+
+Belted Galloway und Irish Moiled haben ein langes, zotteliges Fell, und die Rassen des Pakets haben neue Shop-Bilder, mit einem eigenen Bild fuer Bullen.
 
 Fuer diese und die Basisrassen (Holstein, Braunvieh, Angus, Hereford, Limousin, Highland):
 - Bullen-, Ochsen- und Kalbmodelle in Rassengroessen, mit mageren / normalen / schweren Koerpern, die dem Gewicht des Tieres folgen
@@ -40,7 +44,7 @@ Fuer diese und die Basisrassen (Holstein, Braunvieh, Angus, Hereford, Limousin, 
 
 Tiere in Spielstaenden aus aelteren Versionen behalten ihre Rasse und ihr Fell.
 
-Benoetigt Realistic Livestock - Ritter version (FS25_RealisticLivestockRM), getestet mit 1.4.2.0.]]></de>
+Benoetigt Realistic Livestock - Ritter version (FS25_RealisticLivestockRM), getestet mit 1.4.3.0.]]></de>
 	</description>
 	<iconFilename>icon.dds</iconFilename>
 	<multiplayer supported="true"/>

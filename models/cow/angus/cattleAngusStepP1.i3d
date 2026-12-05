@@ -20,6 +20,7 @@
     <File fileId="10" filename="$dataS/character/animals/domesticated/cow/angus/cattleAngus_specular.png"/>
     <File fileId="13" filename="$dataS/character/animals/domesticated/cow/cattle_alpha.png"/>
     <File fileId="1812" filename="cattleAngusBull_normal.dds"/>
+    <File fileId="1813" filename="$dataS/character/animals/domesticated/cow/highland/cattleHighland_alpha.dds"/>
   </Files>
 
 
@@ -50,6 +51,12 @@
       <Glossmap fileId="10"/>
       <CustomParameter name="atlasInvSizeAndOffsetUV" value="0.5 0.25 0.5 0.75"/>
       <CustomParameter name="dirt" value="0.08 20 20"/>
+    </Material>
+    <Material name="cattleGalloway_hair_mat" materialId="10" customShaderId="11" customShaderVariation="sssSpecularDirt_alphaMapSecondUV">
+      <Texture fileId="8"/>
+      <Normalmap fileId="9"/>
+      <Glossmap fileId="10"/>
+      <Custommap name="alphaMap" fileId="1813"/>
     </Material>
   </Materials>
 
@@ -230,6 +237,9 @@
 <Shape name="M_pedigree_heavy_native_sheath" shapeId="80" clipDistance="300" nodeId="205" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="20 21 93 94 95 96 97 98 99 100 101 102 22 87 23 76 24 25 26 27 32 33 44 45 51 53 52 54 28 29 30 31 77 78 79 80 81 82 83 84 85 86 88 89 90 91 92 104 103" materialIds="6"/>
 <Shape name="M_pedigree_lean_native_sheath" shapeId="81" clipDistance="300" nodeId="206" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="20 21 93 94 95 96 97 98 99 100 101 102 22 87 23 76 24 25 26 27 32 33 44 45 51 53 52 54 28 29 30 31 77 78 79 80 81 82 83 84 85 86 88 89 90 91 92 104 103" materialIds="6"/>
 <Shape name="M_pedigree_normal_native_sheath" shapeId="82" clipDistance="300" nodeId="207" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="20 21 93 94 95 96 97 98 99 100 101 102 22 87 23 76 24 25 26 27 32 33 44 45 51 53 52 54 28 29 30 31 77 78 79 80 81 82 83 84 85 86 88 89 90 91 92 104 103" materialIds="6"/>
+<Shape name="M_pedigree_heavy_native_hair" shapeId="161" clipDistance="300" nodeId="286" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="20 21 22 23 24 25 26 27 28 29 30 31 32 33 44 45 51 52 53 54 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104" materialIds="10"/>
+<Shape name="M_pedigree_lean_native_hair" shapeId="162" clipDistance="300" nodeId="287" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="20 21 22 23 24 25 26 27 28 29 30 31 32 33 44 45 51 52 53 54 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104" materialIds="10"/>
+<Shape name="M_pedigree_normal_native_hair" shapeId="163" clipDistance="300" nodeId="288" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="20 21 22 23 24 25 26 27 28 29 30 31 32 33 44 45 51 52 53 54 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104" materialIds="10"/>
       </TransformGroup>
       <TransformGroup name="LOD1" clipDistance="300" nodeId="127">
         <Shape name="horns" shapeId="4" visibility="false" clipDistance="300" nodeId="128" castsShadows="true" receiveShadows="true" skinBindNodeIds="27 32 33 44 45 51 52 53 54" materialIds="7"/>
@@ -308,6 +318,9 @@
 <Shape name="M_pedigree_heavy_native_sheath" shapeId="153" clipDistance="300" nodeId="278" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="87 76 32 33 44 45 78 83 51 53 52 54 81 86 80 85 27 96 101 95 100 97 102 93 98 28 94 99 24 25 26 20 77 82 21 22 23 88 89 90 91 92 29 30 31 104 103 79 84" materialIds="7"/>
 <Shape name="M_pedigree_lean_native_sheath" shapeId="154" clipDistance="300" nodeId="279" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="87 76 32 33 44 45 78 83 51 53 52 54 81 86 80 85 27 96 101 95 100 97 102 93 98 28 94 99 24 25 26 20 77 82 21 22 23 88 89 90 91 92 29 30 31 104 103 79 84" materialIds="7"/>
 <Shape name="M_pedigree_normal_native_sheath" shapeId="155" clipDistance="300" nodeId="280" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="87 76 32 33 44 45 78 83 51 53 52 54 81 86 80 85 27 96 101 95 100 97 102 93 98 28 94 99 24 25 26 20 77 82 21 22 23 88 89 90 91 92 29 30 31 104 103 79 84" materialIds="7"/>
+<Shape name="M_pedigree_heavy_native_hair" shapeId="164" clipDistance="300" nodeId="289" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="20 21 22 23 24 25 26 27 28 29 30 31 32 33 44 45 51 52 53 54 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104" materialIds="10"/>
+<Shape name="M_pedigree_lean_native_hair" shapeId="165" clipDistance="300" nodeId="290" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="20 21 22 23 24 25 26 27 28 29 30 31 32 33 44 45 51 52 53 54 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104" materialIds="10"/>
+<Shape name="M_pedigree_normal_native_hair" shapeId="166" clipDistance="300" nodeId="291" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="20 21 22 23 24 25 26 27 28 29 30 31 32 33 44 45 51 52 53 54 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104" materialIds="10"/>
       </TransformGroup>
       <TransformGroup name="LOD2" clipDistance="300" nodeId="131">
         <Shape name="horns" shapeId="7" visibility="false" clipDistance="300" nodeId="132" castsShadows="true" receiveShadows="true" skinBindNodeIds="27 32 33 44 45 51 52 53 54" materialIds="7"/>

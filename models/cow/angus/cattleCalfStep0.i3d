@@ -21,6 +21,7 @@
     <File fileId="14" filename="../holstein/cattleHolstein_diffuse.dds"/>
     <File fileId="15" filename="../holstein/cattleHolstein_diffuse.dds"/>
     <File fileId="16" filename="cattleCalfDairyParts_diffuse.dds"/>
+    <File fileId="17" filename="$dataS/character/animals/domesticated/cow/highland/cattleHighland_alpha.dds"/>
   </Files>
 
 
@@ -73,6 +74,15 @@
       <Texture fileId="16"/>
       <Normalmap fileId="12"/>
       <Glossmap fileId="13"/>
+      <CustomParameter name="mirrorScaleAndOffsetUV" value="1 1 0 0"/>
+      <CustomParameter name="atlasInvSizeAndOffsetUV" value="0.5 0.5 0 0.5"/>
+      <CustomParameter name="dirt" value="0 20 20"/>
+    </Material>
+    <Material name="cattleGalloway_hair_mat" materialId="12" customShaderId="4" customShaderVariation="sssSpecularDirt_alphaMapSecondUV">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="alphaMap" fileId="17"/>
       <CustomParameter name="mirrorScaleAndOffsetUV" value="1 1 0 0"/>
       <CustomParameter name="atlasInvSizeAndOffsetUV" value="0.5 0.5 0 0.5"/>
       <CustomParameter name="dirt" value="0 20 20"/>
@@ -202,6 +212,15 @@
 <Shape name="D_mainHair" shapeId="113" clipDistance="300" nodeId="296" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="52 51" materialIds="10"/>
 <Shape name="D_mainHair_reverse" shapeId="114" clipDistance="300" nodeId="297" visibility="false" castsShadows="true" receiveShadows="true" skinBindNodeIds="51 52" materialIds="10"/>
 </TransformGroup>
+<Shape name="C_F_early_heavy_native_hair" shapeId="115" clipDistance="30" nodeId="298" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="46 47 48 49 50 51 52 53 56 57 123 124 167 168 169 170 171 172 173 174 175 176 177 178 180 181 182 183 185 186 187 188 189 190 191 192 193 194 179" materialIds="12"/>
+<Shape name="C_F_early_lean_native_hair" shapeId="116" clipDistance="30" nodeId="299" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="46 47 48 49 50 51 52 53 56 57 123 124 167 168 169 170 171 172 173 174 175 176 177 178 180 181 182 183 185 186 187 188 189 190 191 192 193 194 179" materialIds="12"/>
+<Shape name="C_F_early_normal_native_hair" shapeId="117" clipDistance="30" nodeId="300" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="46 47 48 49 50 51 52 53 56 57 123 124 167 168 169 170 171 172 173 174 175 176 177 178 180 181 182 183 185 186 187 188 189 190 191 192 193 194 179" materialIds="12"/>
+<Shape name="C_M_early_heavy_native_hair" shapeId="118" clipDistance="30" nodeId="301" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="46 47 48 49 50 51 52 53 56 57 123 124 167 168 169 170 171 172 173 174 175 176 177 178 180 181 182 183 185 186 187 188 189 190 191 192 193 194 179" materialIds="12"/>
+<Shape name="C_M_early_lean_native_hair" shapeId="119" clipDistance="30" nodeId="302" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="46 47 48 49 50 51 52 53 56 57 123 124 167 168 169 170 171 172 173 174 175 176 177 178 180 181 182 183 185 186 187 188 189 190 191 192 193 194 179" materialIds="12"/>
+<Shape name="C_M_early_normal_native_hair" shapeId="120" clipDistance="30" nodeId="303" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="46 47 48 49 50 51 52 53 56 57 123 124 167 168 169 170 171 172 173 174 175 176 177 178 180 181 182 183 185 186 187 188 189 190 191 192 193 194 179" materialIds="12"/>
+<Shape name="C_M_early_steer_heavy_native_hair" shapeId="121" clipDistance="30" nodeId="304" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="46 47 48 49 50 51 52 53 56 57 123 124 167 168 169 170 171 172 173 174 175 176 177 178 180 181 182 183 185 186 187 188 189 190 191 192 193 194 179" materialIds="12"/>
+<Shape name="C_M_early_steer_lean_native_hair" shapeId="122" clipDistance="30" nodeId="305" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="46 47 48 49 50 51 52 53 56 57 123 124 167 168 169 170 171 172 173 174 175 176 177 178 180 181 182 183 185 186 187 188 189 190 191 192 193 194 179" materialIds="12"/>
+<Shape name="C_M_early_steer_normal_native_hair" shapeId="123" clipDistance="30" nodeId="306" visibility="false" castsShadows="false" receiveShadows="true" skinBindNodeIds="46 47 48 49 50 51 52 53 56 57 123 124 167 168 169 170 171 172 173 174 175 176 177 178 180 181 182 183 185 186 187 188 189 190 191 192 193 194 179" materialIds="12"/>
     </TransformGroup>
     <TransformGroup name="calfSkeleton" nodeId="44">
       <TransformGroup name="calf_root_skin_jnt" nodeId="45">

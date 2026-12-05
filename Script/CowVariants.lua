@@ -189,6 +189,11 @@ CowVariants.CONFIG = {
             monitor = { t = { 0.195, 0.291, 0 }, r = { 22.774, 90, 0 }, s = { 1.5, 1.1, 1 } },
             bumId = { t = { -0.235, 0.142, 0.055 }, r = { -178.65, -7.34, 166.768 }, s = { 1, 1, 1 } },
         },
+        -- breeds in a winter coat: every body (calves and babies too) shows its "<body>_hair" shape, the
+        -- hair grown on it (blender/galloway_hair.py: a full coat on the near model, a lighter one on the
+        -- 10-30 m model, none further out). The Irish Moiled shares the Galloway's compact native bodies,
+        -- so it wears the same coat.
+        hair = { BELTEDGALLOWAY_PACK = true, IRISHMOILED_PACK = true },
     },
 
     dairy = {
@@ -232,8 +237,12 @@ CowVariants.CONFIG = {
         -- atMax 2: the best bull about twice a Very Good one, as at real Irish society sales (2026)
         pedigree = { atMin = 1.5, atMax = 2.0, fullUntil = 84, endAge = 132 },
         -- a beef animal on the heavy model is paid for every kg over its breed's band (RLRM's weight
-        -- term only pays ~40% of a kg, so weightExponent tops it up) and grade more per kg
-        heavy = { grade = 0.15, weightExponent = 0.6 },
+        -- term only pays ~40% of a kg, so weightExponent tops it up) and grade more per kg, up to maxRatio
+        -- x the band's top (x1.34 at most): where RLRM's best metabolism gene settles a grown animal (its
+        -- target x 1.3). That gene also grows a calf 2.3x as fast, to twice its age's weight, and RLRM
+        -- already pays for its genes - uncapped, a top-genetics herd's calves sold for about twice over
+        -- (x1.8-2.0, 2026-12-01)
+        heavy = { grade = 0.15, weightExponent = 0.6, maxRatio = 1.3 },
         skipBreeds = { WATER_BUFFALO = true },
     },
 }
@@ -321,19 +330,31 @@ function CowVariants.beefBreed(animal)
 end
 
 
+-- What a well-kept animal weighs at an age in months: grown on RLRM's curve, and bought (on its straight line).
+local function weightsAt(age, target, minWeight, adultMonth, rate)
+    local grown = minWeight + (target - minWeight) * rate * (age + (adultMonth * age - age * age / 2) / 75) / adultMonth
+    local bought = minWeight + (target - minWeight) * math.min(age, 20) / adultMonth
+    return math.min(grown, target), math.min(bought, target)
+end
+
+
 --- What a well-kept animal of its breed weighs at its age, as a band (low, high). RLRM grows animals
 --- on one curve (Animal:updateWeight: cows at 0.6 of the rate, steers 1.15x, faster the younger) and
 --- gives bought ones a straight line (Animal.new), so for young stock the two differ a lot - anything
 --- between them is normal. Both stop at the breed's target weight, which RLRM holds adults near.
+--- RLRM counts age in whole months (one more at each month's start) but grows an animal every hour, so
+--- by the end of a month it has a month's growth more than its age says: the low end is the band at its
+--- age, the high end at the next month. (Both at its age made a well-fed calf of average genetics heavy
+--- for most of every month until about 12 months old - up to x2.3 on its price in its first month,
+--- and the heavy body from 6 months - 2026-12-01.)
 function CowVariants.expectedWeight(animal, subType)
     local target, minWeight = subType.targetWeight, subType.minWeight or 0
     local adultMonth = (subType.reproductionMinAgeMonth or 12) * 1.5
     local age = math.max(animal.age or 0, 0)
     local rate = (animal.gender == "female" and 0.6 or 1.0) * (animal.isCastrated and 1.15 or 1.0)
-    local grown = minWeight + (target - minWeight) * rate * (age + (adultMonth * age - age * age / 2) / 75) / adultMonth
-    local bought = minWeight + (target - minWeight) * math.min(age, 20) / adultMonth
-    grown, bought = math.min(grown, target), math.min(bought, target)
-    return math.min(grown, bought), math.max(grown, bought)
+    local grown, bought = weightsAt(age, target, minWeight, adultMonth, rate)
+    local grownNext, boughtNext = weightsAt(age + 1, target, minWeight, adultMonth, rate)
+    return math.min(grown, bought), math.max(grownNext, boughtNext)
 end
 
 
@@ -397,7 +418,8 @@ function CowVariants.priceFactor(animal)
 
     if CowVariants.beefBreed(animal) ~= nil and CowVariants.weightLevel(animal) == "heavy" then
         local h = cfg.heavy
-        return (1 + h.grade) * (animal.cvSettledWeight / animal.cvWeightBand[2]) ^ h.weightExponent
+        local over = math.min(animal.cvSettledWeight / animal.cvWeightBand[2], h.maxRatio or math.huge)
+        return (1 + h.grade) * over ^ h.weightExponent
     end
     return 1
 end
@@ -420,8 +442,8 @@ function CowVariants.calfAge(animal)
 end
 
 
---- What an animal shows: { body = node name, parts = { node names }, stage, male, steer, beef, dairy, calf, highland }.
-function CowVariants.choose(animal)
+--- The body and parts before the coat (CowVariants.choose).
+local function chooseBody(animal)
     local cfg = CowVariants.CONFIG
     local age = animal.age or 0
 
@@ -513,6 +535,17 @@ function CowVariants.choose(animal)
     end
 
     return { body = body, parts = { "F_udder_" .. stage .. "_" .. udder }, stage = stage, beef = beef ~= nil }
+end
+
+
+--- What an animal shows: { body = node name, parts = { node names }, stage, male, steer, beef, dairy, calf, highland }.
+--- A beef breed with a coat (CONFIG.beef.hair) adds its body's "<body>_hair" (a heifer baby's stock body: C_baby_hair).
+function CowVariants.choose(animal)
+    local choice = chooseBody(animal)
+    if choice.beef and CowVariants.CONFIG.beef.hair[animal.breed or ""] then
+        table.insert(choice.parts, choice.body .. "_hair")
+    end
+    return choice
 end
 
 
@@ -927,6 +960,7 @@ function CowVariants.applyVisual(visualAnimal, force)
         local shown = applyToGroup(group, choice)
         if i == 1 then body = shown end             -- the first group: LOD0, or the calf / baby model's
     end
+    visualAnimal.cvBody = body or visualAnimal.cvGroups[1].stock      -- the body shown (a trailer fits it)
     local collared = CowVariants.fitCollar(visualAnimal, choice)
     visualAnimal.cvNoCollar = wearsNoCollar(choice)
     CowVariants.showMonitor(visualAnimal)       -- a bull turning pedigree or heavy (or castrated out of it)
@@ -1408,6 +1442,11 @@ function CowVariants:loadMap(_)
         "consoleCommandWeights", self)
     addConsoleCommand("cowVariantsYoung", "List every cattle animal under 12 months: the slot it shows, the slot it belongs on, the model",
         "consoleCommandYoung", self)
+    if CowTrailerVisuals ~= nil and CowTrailerVisuals.consoleCommandFit ~= nil then
+        addConsoleCommand("cowTrailerFit", "Cattle in livestock trailers: how big they may be drawn (1 = no bigger than the stock adult, 1.05 = up to 5 % over it, 'off' = full size)",
+            "consoleCommandFit", CowTrailerVisuals)
+        self.trailerFitCommandAdded = true
+    end
     self.consoleCommandAdded = true
 end
 
@@ -1418,6 +1457,8 @@ function CowVariants:deleteMap()
         removeConsoleCommand("cowVariants")
         removeConsoleCommand("cowVariantsWeights")
         removeConsoleCommand("cowVariantsYoung")
+        if self.trailerFitCommandAdded then removeConsoleCommand("cowTrailerFit") end
+        self.trailerFitCommandAdded = false
         self.consoleCommandAdded = false
     end
 end
