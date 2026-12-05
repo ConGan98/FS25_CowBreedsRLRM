@@ -23,6 +23,10 @@ A companion pack for **FS25 Realistic Livestock (RM)** that adds **13 new cow br
 
 > Hereford is **not** a separate pack breed — it's folded into RLRM's own Hereford, which this pack re‑skins with custom models and textures (see *Compatibility*).
 
+<p align="center">
+  <img src="images/breeds.png" alt="The 13 pack breeds and the pack's Hereford: their grown cows as the store shows them" width="720"/>
+</p>
+
 ## Features
 
 - **Cow bodies and udders** — every adult dairy and beef cow has young (12–24 months), adult and old (6 years and over) bodies (Highland, buffalo and Brahman cows keep their own). Her belly shows from 40 % of the way through a pregnancy and is full from 75 %, and her udder follows her state: a heifer's, filling up late in her first pregnancy, full while she's in milk, small when she's dry, and bagging up again just before calving.
