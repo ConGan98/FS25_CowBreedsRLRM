@@ -13,7 +13,7 @@ A companion pack for **FS25 Realistic Livestock (RM)** that adds **13 new cow br
 > **Map compatibility.** This pack replaces the game's cow husbandry configuration, so it will **not** work alongside maps that add their **own** extra cow breeds. It is **not compatible with Le Mechet** (its Charolaise / Simmental / Montbeliarde / Vosgienne breeds will not load), and the same likely applies to other breed‑adding maps. It **is** compatible with **Witcombe Park**.
 
 ## Requires
-- **[FS25_RealisticLivestockRM](https://github.com/rittermod/FS25_RealisticLivestockRM)** — required. Tested against v1.4.3.0.
+- **[FS25_RealisticLivestockRM](https://github.com/rittermod/FS25_RealisticLivestockRM)** — required, v1.5.0.0 or later. Tested against v1.5.0.0-dev.3, the 1.5 pre-release. On v1.4.3 the pack still loads, but its cattle grow heavier than intended and sell on the per‑kg ladder alone (see *Prices on RLRM 1.4.3*).
 - **Beans and Alpacas DLC** — only for the Brahman; everything else works without it.
 
 ## The breeds
@@ -43,7 +43,7 @@ A companion pack for **FS25 Realistic Livestock (RM)** that adds **13 new cow br
   - **Hereford, Limousin, Charolais, Shorthorn, British Blue, Simmental** — occasionally horned (bulls more often than cows).
   - All other breeds — polled.
   - Each animal's horned/polled state is fixed for its life (seeded from its ID), so a herd shows a natural mix.
-- **Pedigree bulls** — an entire bull of 24 months or older with Very Good genetics or better may be a pedigree bull: about 1 in 4 of those has the type for it, fixed per bull by his ID. Pedigree bulls get the bigger pedigree model, a "Pedigree: Yes" line in the look‑at box, the RL menu and the Animals page, and a breeding‑stock price (see *Prices*).
+- **Pedigree bulls** — an entire bull of 24 months or older with Extremely Good overall genetics may be a pedigree bull, and only about 1 in 10 of those has the type for it, fixed per bull by his ID. They're bred, not bought: the dealer next to never has one (about 1 in 40,000 premium‑dealer bulls), and even a herd bred up to the top genetics, which takes years of breeding to your best bulls, turns out only about 1 in 13 of its bulls as pedigree. Pedigree bulls get the bigger pedigree model, a "Pedigree: Yes" line in the look‑at box, the RL menu and the Animals page, and a breeding‑stock price (see *Prices*).
 - **Visual accessories on the base breeds** — monitors, ear tags, sprayed markers and nose rings are wired onto Holstein, Swiss Brown, Limousin, Angus, Hereford and Highland, as on the pack breeds.
 - **Monitor collar** — a GEA‑style activity collar with the animal's last four ID digits on its tags, fitted to every adult body. Pedigree bulls and heavy adult bulls go without (the monitor still works). Monitors applied with "apply to all" show straight away.
 - **Ear tags** — an Irish or UK style official number tag in the left ear and a name tag in the right. Switch with the console command `cowEarTags IE` or `cowEarTags UK`; the choice is saved.
@@ -56,76 +56,111 @@ A companion pack for **FS25 Realistic Livestock (RM)** that adds **13 new cow br
 - **Coats kept on update** — animals from an older version of the pack, or from plain RLRM, keep their coat.
 - **Cattle in trailers** — animals in a livestock trailer look as they do in the pen: their own coat, size, body, horns, collar and ear tags, standing in an idle pose and drawn no bigger than the stock adult so they fit the trailer. The game drew every pack animal in a trailer as its stock posed model, with a zoomed‑in corner of the stock texture.
 - **Lighter on performance** — the small accessories stop being drawn sooner (the printing on the tags from 20 m, collar tags and bum ID tiles from 30 m, ear tag pieces and the collar's buckle and sensor from 50 m), and none of those small parts casts a shadow any more (the collar strap still does).
+- **Multiplayer and dedicated servers** — every player sees each animal the same: its body, size, coat, horns, hair and ear tags, and a lean / normal / heavy body changes on every screen at once.
 
 ## Breed value calibration
 
 Every pack breed is anchored to RLRM's **base breeds** by size and type. Values below are the **peak (adult) per‑day** figures. Milk is set per breed's real dairy ability — dual‑purpose beef breeds keep a useful yield, pure‑beef breeds stay low.
 
-**Base reference:** straw is a type constant (dairy `95`, beef/Highland `130`); base max weight is `1200` (cow) / `1400` (bull); dairy milk ref Holstein `330`, beef milk ref Angus `160`.
+**Base reference:** straw is a type constant (dairy `95`, beef/Highland `130`); dairy milk ref Holstein `330`, beef milk ref Angus `160`. Target weight is the breed's mature weight and max weight 1.5× that, as RLRM 1.5 sets its own breeds (Red Angus and Red Holstein keep Angus's and Holstein's).
 
 ### Dairy cows
 | Breed | Target wt | Max wt | Food | Straw | Water | Manure | Liq. manure | Milk |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
-| Red Holstein | 600 | 1200 | 335 | 95 | 125 | 200 | 250 | 335 |
-| Ayrshire | 550 | 1150 | 320 | 95 | 120 | 195 | 245 | 305 |
-| Jersey | 450 | 1000 | 290 | 95 | 110 | 180 | 220 | 270 |
-| Guernsey | 500 | 1050 | 300 | 95 | 115 | 185 | 230 | 290 |
-| Kerry | 450 | 1000 | 285 | 95 | 110 | 175 | 220 | 250 |
-| Shorthorn Milkers | 600 | 1150 | 335 | 95 | 125 | 200 | 250 | 320 |
+| Red Holstein | 700 | 1200 | 335 | 95 | 125 | 200 | 250 | 335 |
+| Ayrshire | 550 | 825 | 320 | 95 | 120 | 195 | 245 | 305 |
+| Jersey | 430 | 650 | 290 | 95 | 110 | 180 | 220 | 270 |
+| Guernsey | 480 | 725 | 300 | 95 | 115 | 185 | 230 | 290 |
+| Kerry | 400 | 600 | 285 | 95 | 110 | 175 | 220 | 250 |
+| Shorthorn Milkers | 625 | 950 | 335 | 95 | 125 | 200 | 250 | 320 |
 
 ### Beef cows
 | Breed | Target wt | Max wt | Food | Straw | Water | Manure | Liq. manure | Milk |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
-| Red Angus | 700 | 1200 | 440 | 130 | 180 | 300 | 250 | 160 *(low)* |
-| Charolais | 850 | 1200 | 510 | 130 | 195 | 315 | 255 | 180 *(low)* |
-| Shorthorn | 750 | 1200 | 455 | 130 | 175 | 290 | 240 | 235 *(good)* |
-| Irish Moiled | 620 | 1150 | 400 | 130 | 160 | 255 | 215 | 225 *(good)* |
+| Red Angus | 625 | 1200 | 440 | 130 | 180 | 300 | 250 | 160 *(low)* |
+| Charolais | 850 | 1275 | 510 | 130 | 195 | 315 | 255 | 180 *(low)* |
+| Shorthorn | 700 | 1050 | 455 | 130 | 175 | 290 | 240 | 235 *(good)* |
+| Irish Moiled | 575 | 875 | 400 | 130 | 160 | 255 | 215 | 225 *(good)* |
 | British Blue | 800 | 1200 | 495 | 130 | 190 | 310 | 255 | 150 *(low)* |
-| Belted Galloway | 575 | 1100 | 395 | 130 | 150 | 245 | 205 | 170 *(low)* |
+| Belted Galloway | 525 | 800 | 395 | 130 | 150 | 245 | 205 | 170 *(low)* |
 | Simmental | 800 | 1200 | 490 | 130 | 190 | 300 | 250 | 255 *(good)* |
 
 ### Dairy bulls
 | Breed | Target wt | Max wt | Food | Straw | Water | Manure | Liq. manure |
 |---|--:|--:|--:|--:|--:|--:|--:|
-| Red Holstein | 900 | 1400 | 420 | 95 | 130 | 200 | 230 |
-| Ayrshire | 800 | 1350 | 375 | 95 | 125 | 185 | 220 |
-| Jersey | 650 | 1150 | 315 | 95 | 115 | 165 | 205 |
-| Guernsey | 700 | 1200 | 340 | 95 | 120 | 175 | 215 |
-| Kerry | 600 | 1100 | 305 | 95 | 110 | 160 | 200 |
-| Shorthorn Milkers | 800 | 1350 | 385 | 95 | 125 | 190 | 225 |
+| Red Holstein | 1100 | 1650 | 420 | 95 | 130 | 200 | 230 |
+| Ayrshire | 850 | 1275 | 375 | 95 | 125 | 185 | 220 |
+| Jersey | 700 | 1050 | 315 | 95 | 115 | 165 | 205 |
+| Guernsey | 750 | 1125 | 340 | 95 | 120 | 175 | 215 |
+| Kerry | 600 | 900 | 305 | 95 | 110 | 160 | 200 |
+| Shorthorn Milkers | 950 | 1425 | 385 | 95 | 125 | 190 | 225 |
 
 ### Beef bulls
 | Breed | Target wt | Max wt | Food | Straw | Water | Manure | Liq. manure |
 |---|--:|--:|--:|--:|--:|--:|--:|
-| Red Angus | 900 | 1400 | 450 | 130 | 180 | 275 | 225 |
-| Charolais | 1050 | 1400 | 535 | 130 | 200 | 310 | 245 |
-| Shorthorn | 900 | 1400 | 465 | 130 | 175 | 280 | 230 |
-| Irish Moiled | 750 | 1250 | 420 | 130 | 165 | 250 | 210 |
-| British Blue | 1000 | 1400 | 515 | 130 | 190 | 300 | 240 |
-| Belted Galloway | 700 | 1200 | 410 | 130 | 155 | 245 | 205 |
-| Simmental | 1000 | 1400 | 510 | 130 | 190 | 300 | 240 |
+| Red Angus | 925 | 1400 | 450 | 130 | 180 | 275 | 225 |
+| Charolais | 1250 | 1875 | 535 | 130 | 200 | 310 | 245 |
+| Shorthorn | 1000 | 1500 | 465 | 130 | 175 | 280 | 230 |
+| Irish Moiled | 850 | 1275 | 420 | 130 | 165 | 250 | 210 |
+| British Blue | 1150 | 1725 | 515 | 130 | 190 | 300 | 240 |
+| Belted Galloway | 800 | 1200 | 410 | 130 | 155 | 245 | 205 |
+| Simmental | 1200 | 1800 | 510 | 130 | 190 | 300 | 240 |
 
-### Prices
+### Prices on RLRM 1.4.3
 Every cattle breed, base breeds included, sells on a **per‑kg ladder** by market class (water buffalo is left as RLRM has it). Each sell curve is worked back through RLRM's price formula, so a standard animal (average genetics, healthy, grown on RLRM's well‑fed curve) sells at its liveweight × its class's price per kg × an age factor. RLRM's own modifiers stay on top: weight, meat‑quality genetics, steer +15 %, pregnant, lactating, health and disease. The animal dealer charges this sale value plus its markup; the `<buyPrice>` curves aren't used for cattle.
 
-| Class | Breeds | €/kg finished | 24‑month steer | 24‑month heifer |
-|---|---|--:|--:|--:|
-| Double‑muscled | British Blue | 4.40 | 4488 | 3061 |
-| Continental | Charolais, Limousin | 4.10 | 4391 / 2822 | 3030 / 2252 |
-| Simmental | Simmental | 3.90 | 3978 | 2713 |
-| Premium native | Angus, Red Angus, Hereford | 3.80 | 3489 / 3489 / 2907 | 2315 / 2315 / 2233 |
-| Native | Shorthorn, Highland, Belted Galloway, Irish Moiled | 3.60 | 3305 / 3488 / 2570 / 2754 | 2349 / 2272 / 1805 / 1945 |
-| Dairy | Holstein, Red Holstein, Ayrshire, Swiss Brown, Shorthorn Milkers | 3.20 | 2122 – 2937 | 1538 – 1814 |
-| Light dairy | Jersey, Guernsey, Kerry | 2.70 | 1653 – 1927 | 1062 – 1178 |
+| Class | Breeds | €/kg finished |
+|---|---|--:|
+| Double‑muscled | British Blue | 4.40 |
+| Continental | Charolais, Limousin | 4.10 |
+| Simmental | Simmental | 3.90 |
+| Premium native | Angus, Red Angus, Hereford | 3.80 |
+| Native | Shorthorn, Highland, Belted Galloway, Irish Moiled | 3.60 |
+| Dairy | Holstein, Red Holstein, Ayrshire, Swiss Brown, Shorthorn Milkers | 3.20 |
+| Light dairy | Jersey, Guernsey, Kerry | 2.70 |
 
 - **By age:** calves and weanlings fetch the most per kg (continental / British Blue weanlings a little more, and weanling heifers a little under weanling bulls), 20–28 months is the finishing window the ladder is set on, over‑30‑month cattle are discounted and old culls fetch the least (about 85 % of the finished price per kg for beef cows, 75 % for beef bulls and steers).
 - **Dairy cows** have no premium of their own from 18 months: RLRM's +25 % in calf and +15 % in milk carry their value, so an in‑calf Holstein heifer sells for about 2,040 and a cow in milk for about 2,160. Culls fetch about 92 % of the finished price per kg (2.94 €/kg from 72 months). Dairy bull calves are cheap, and Jersey / Guernsey / Kerry bull calves are nearly worthless (a few tens until they're weaned).
 - **Entire bulls** are priced like steers less RLRM's +15 % steer bonus.
-- **Heavy beef animals** (the heavy body model, 8 % or more over their breed's normal weight, steers and bulls alike) sell as top quality: they're paid in full for every kg over their breed's normal weight, plus 15 % more per kg. That works out at about +26 % value for an animal 10 % over. The premium stops growing at 30 % over (×1.34), about where the best metabolism genes settle a grown animal: those genes also grow a calf more than twice as fast, and RLRM already pays for them. Only weight the animal keeps counts, for the heavy body as well as the price: one standing heavier than RLRM will hold it (dealer stock often does, and loses the extra within a few days in the pen) is judged and priced on the weight it settles at. A growing animal's normal weight runs to what it weighs by the end of its current month (RLRM counts age in whole months but grows animals every hour), so a well‑fed calf of average genetics is never heavy.
-- **Pedigree bulls** (entire, 24 months or older, Very Good overall genetics or better, and about 1 in 4 of those has the type for it, fixed per bull by his ID: the pedigree model, without a monitor collar) sell as breeding stock. That's ×1.5 at Very Good, rising to ×2 at the best genetics, on top of RLRM's own meat‑quality bonus. The premium is full until 7 years old and fades out by 11. A 36‑month Charolais goes from about 3,200 commercial to 6,800 (Very Good), 9,900 (Extremely Good) and 11,100 (best).
+- **Heavy beef animals and pedigree bulls** get no premium of their own on RLRM 1.4.3. The pack doesn't change RLRM's pricing with a script any more: it prices through RLRM 1.5's own value data and its interface for animal packs, which 1.4.3 doesn't have. Use RLRM 1.5 for the breeds' full values (below).
 - The ladder and age factors are checked against Irish 2026 mart and factory prices (per kg liveweight): calves, weanlings, stores, finished cattle, dairy heifers, culls and pedigree bulls.
 - Transport cost is unchanged (cow 200 / bull 500).
-- The heavy and pedigree premiums are set in `Script/CowVariants.lua` (`CONFIG.prices`).
+
+### Prices on RLRM 1.5
+RLRM 1.5 prices every animal itself — the higher of its meat value and its breeding value, each worked from a value anchor per breed — and grows every animal along a weight‑for‑age curve. The pack sets both for every cattle breed, base breeds included, so the same per‑kg ladder holds (water buffalo and Brahman are left as RLRM has them):
+
+- **Growth:** each pack breed grows on a curve of its type, set from real breed weights — continental (Charolais, British Blue, Simmental), native (Shorthorn, Irish Moiled), hardy (Belted Galloway), dairy (Ayrshire, Shorthorn Milkers) and light dairy (Jersey, Guernsey, Kerry); Red Angus and Red Holstein grow as RLRM's Angus and Holstein. Cattle are fully grown at 4½–5 years.
+- **Meat value:** the ladder's €/kg × the breed's finish weight at its finish age (bulls / heifers: continental and native 22 / 20 months, Angus, Hereford and Red Angus 20 / 18, Belted Galloway and Highland 24, dairy 24 / 22). Every kg past that pays at the ladder price while the animal is in its prime. Younger stock fetches more per kg: beef weanling bulls above weanling heifers, continental calves the most, Jersey / Guernsey / Kerry bull calves nearly nothing.
+- **Breeding value:** an average in‑calf cow at 4 years is worth 1.43× a finished heifer of her breed (beef), 1.6× (dairy) or 2× (light dairy); good milk genetics add to it. A cow that has calved sells for meat at 85 % of her breed's finished price per kg (beef, RLRM's own), 88 % (dairy) or 80 % (light dairy).
+- **Pedigree bulls:** RLRM already pays for a bull's genetics. On top of that his papers add ×1.15 (Extremely Good, the least a pedigree bull has) to ×1.3 (the best genetics) to his breeding value, full until 7 years old and gone by 11. So he fetches it when he sells as a breeder, above all at about 2 years old; a bull that's worth more as beef sells as beef.
+- **Other bulls** sell as beef. RLRM 1.5 would price any entire bull with better than average genetics as breeding stock, even a newborn calf, so the pack holds the breeding value of a bull that isn't a pedigree bull at his meat value (`commercialBullsAtMeat = false` in `CONFIG.prices` turns that off).
+- **Heavy animals:** RLRM pays for every kg, so there is no heavy premium on top. The lean and heavy bodies follow RLRM 1.5's curve for the breed: 8 % under or over what an average animal of that age weighs.
+- **Highland** keeps RLRM 1.5's own weights, growth and feed.
+- **No script in RLRM's pricing:** every breed's value is RLRM's own value data in `animals.xml`. The only things the pack adds are the pedigree premium and beef prices for the other bulls, and both go through `RealisticLivestockAPI.adjustAnimalValues`, the interface RLRM provides for animal packs, so every sale, the dealer, payouts and RLRM's value displays all show them. Both are set in `Script/CowVariants.lua` (`CONFIG.prices`).
+
+Home‑bred, average genetics, healthy (sale value; the dealer adds its markup):
+
+| Breed | 24‑month steer | 24‑month heifer | In‑calf heifer | Cow in milk (3 yr) | Cull cow (7 yr) | Pedigree bull, 2 yr (Extremely Good / best) |
+|---|--:|--:|--:|--:|--:|--:|
+| British Blue | 3,461 | 2,314 | 2,391 | 2,859 | 2,993 | 8,922 / 11,401 |
+| Charolais | 3,502 | 2,289 | 2,365 | 2,827 | 2,962 | 9,027 / 11,535 |
+| Limousin | 3,519 | 2,051 | 2,103 | 2,514 | 2,527 | 9,220 / 11,782 |
+| Simmental | 3,196 | 2,048 | 2,115 | 2,529 | 2,652 | 8,237 / 10,526 |
+| Angus / Red Angus | 2,712 | 1,646 | 1,703 | 2,036 | 2,018 | 6,733 / 8,604 |
+| Hereford | 2,891 | 1,894 | 1,890 | 2,260 | 2,180 | 7,228 / 9,236 |
+| Shorthorn | 2,584 | 1,760 | 1,817 | 2,172 | 2,142 | 6,645 / 8,491 |
+| Irish Moiled | 2,198 | 1,448 | 1,496 | 1,789 | 1,759 | 5,654 / 7,224 |
+| Belted Galloway | 1,905 | 1,333 | 1,518 | 1,815 | 1,607 | 5,116 / 6,538 |
+| Highland | 1,802 | 1,111 | 1,265 | 1,513 | 1,454 | 4,840 / 6,184 |
+| Holstein / Red Holstein | 2,551 | 1,946 | 2,289 | 2,538 | 1,971 | 3,426 / 4,378 |
+| Swiss Brown | 2,578 | 1,962 | 2,308 | 2,558 | 1,944 | 3,462 / 4,424 |
+| Shorthorn Milkers | 2,080 | 1,740 | 2,047 | 2,270 | 1,760 | 2,793 / 3,569 |
+| Ayrshire | 1,862 | 1,533 | 1,804 | 2,000 | 1,549 | 2,501 / 3,195 |
+| Guernsey | 1,409 | 1,286 | 1,513 | 1,773 | 1,037 | 1,892 / 2,418 |
+| Jersey | 1,313 | 1,150 | 1,353 | 1,585 | 929 | 1,763 / 2,253 |
+| Kerry | 1,128 | 1,070 | 1,259 | 1,475 | 864 | 1,515 / 1,936 |
+
+RLRM 1.4.3 reads none of the value data or growth curves and has no interface for the pedigree premium, so there the breeds sell on the per‑kg ladder alone (above).
 
 ## Installation
 1. Place `FS25_CowBreedsRLRM.zip` in your `mods/` folder.
@@ -142,7 +177,7 @@ Every cattle breed, base breeds included, sells on a **per‑kg ladder** by mark
   - No manual action needed — load, then save once to bake the new names in.
 - **Coat migration.** RLRM saves only each animal's place in its model's coat list, and those lists have changed between pack versions. `Script/CoatMigration.lua` sees which version (or plain RLRM) the save was last made with and moves each animal to the same coat in today's list, so nobody changes colour on update. Saves from plain RLRM need no change.
 - **New models need no migration.** Which model a breed uses is resolved from breed + age at load, so existing animals adopt the new bull/calf models instantly.
-- **Multiplayer supported** (install the mod zipped).
+- **Multiplayer and dedicated servers supported** (install the mod zipped; the server and every player need the same version).
 
 ## Console commands
 - `cowEarTags IE` / `cowEarTags UK` — the ear tag style (saved).
@@ -152,6 +187,24 @@ Every cattle breed, base breeds included, sells on a **per‑kg ladder** by mark
 - `cowTrailerFit [0.5–2 | off]` — how big cattle in trailers may be drawn, for the session: 1 (the default) is no bigger than the stock adult, 1.05 up to 5 % over it, `off` full size. With no value it reports how many are drawn smaller.
 
 ## Changelog
+
+### 1.4.0.0
+**RLRM 1.5**
+- Made for RLRM 1.5's new pricing: every cattle breed, base breeds included, now has RLRM 1.5's value data and a weight‑for‑age growth curve set from real breed weights, so the per‑kg price ladder holds (see *Prices on RLRM 1.5*). Water buffalo and Brahman are left as RLRM has them, and Highland keeps RLRM 1.5's own weights, growth and feed.
+- Each breed's target weight is now its mature weight, with max weight 1.5× that, as RLRM 1.5 sets its own breeds (see *Breed value calibration*).
+- The pack no longer changes RLRM's prices with a script. Its only additions are the pedigree premium and beef prices for the other bulls (below), which go through `RealisticLivestockAPI.adjustAnimalValues`, the interface RLRM provides for animal packs, so every sale, the dealer, payouts and RLRM's value displays all show them.
+- The lean and heavy bodies follow RLRM 1.5's growth curve for the breed: 8 % under or over what an average animal of that age weighs. There's no heavy premium any more: RLRM 1.5 pays for every kg.
+- Tested against RLRM 1.5.0.0-dev.3, the 1.5 pre-release. On RLRM 1.4.3 the pack still loads, but its cattle grow heavier than intended and sell on the per‑kg ladder alone, with no pedigree premium.
+
+**Fixed**
+- Multiplayer and dedicated servers: every player other than the host saw each animal as a Brown Swiss underneath, because RLRM doesn't send an animal's breed to the other players. Beef bulls showed the stock cow body, breeds lost their sizes, beef calves wore dairy coats, horns followed the Brown Swiss on every breed, Belted Galloway and Irish Moiled lost their long coat, and ear tags sat as on dairy cattle. The pack now reads the breed from the animal's own subtype, so every player sees the same body, size, coat, horns, hair and ear tags as the host.
+- In multiplayer, a lean / normal / heavy body now changes on every player's screen when it changes on the server. Weight is worked out on the server only, and the other players got it only when the whole pen was sent again; the server now sends the pen again when an animal's body would change.
+
+**Changed**
+- Bulls that aren't pedigree bulls now sell as beef. RLRM 1.5 prices every entire bull with better than average genetics as breeding stock, even a newborn calf, so good‑genetics bull calves and young bulls at the dealer cost up to twice their beef value: a 2‑month British Blue bull calf with Very Good genetics was 2,875 and is now 1,100.
+- Pedigree bulls are much rarer. An entire bull of 24 months or older now needs Extremely Good overall genetics (was Very Good), and only about 1 in 10 of those has the type for it (was about 1 in 4). The dealer next to never has one, and even a herd bred up to the top genetics turns out only about 1 in 13 of its bulls as pedigree.
+- A pedigree bull's papers add ×1.15 (Extremely Good) to ×1.3 (the best genetics) to his breeding value, on top of what RLRM pays for his genetics, in full until 7 years old and gone by 11 (was up to ×2 on his sale price).
+- In existing saves, pedigree bulls that don't meet the new rules become normal bulls again: the normal bull model and price.
 
 ### 1.3.0.0
 **Added**

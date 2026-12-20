@@ -86,6 +86,9 @@
 --   * every new day and month               - pregnancy, calving, lactation and age
 -- An animal on the wrong slot after one of those (a bull just turned pedigree, a
 -- castrated pedigree) gets its pen's visuals rebuilt, which moves it.
+-- Multiplayer (2026-12-19): the breed comes from the animal's subtype (CowVariants.breedOf - RLRM's animal.breed
+-- is subtype 1's on every client), and the weight, which RLRM changes on the server only, reaches the players
+-- again whenever it would change a body (CowVariants.clientWeightStale / resyncWeights).
 -- Hooks go in at source time (a husbandry ready on the first frame builds its visuals
 -- before any mod listener runs); if RLRM isn't there yet, loadMap retries and sweeps.
 --
@@ -96,13 +99,14 @@
 --
 -- EAR TAGS: Script/EarTags.lua prints the real Irish / UK number tag and the name tag (installed from here).
 --
--- PRICES: the animals these models show as top quality sell as such - RLRM's sale value
--- (Animal:getSellPrice, which its dealer marks up too) times CowVariants.priceFactor:
--- a pedigree bull as breeding stock, a beef animal on the heavy model per kg of its
--- extra weight plus a top-grade premium (CONFIG.prices).
+-- PRICES: what an animal is worth is RLRM's own value data in animals.xml (<valueAnchor>, <valueMeat>,
+-- <valueClass> on every breed, RLRM's pack format) - no script touches RLRM's pricing. The one thing
+-- the pack adds goes through RLRM's supported interface for packs (RealisticLivestockAPI.adjustAnimalValues,
+-- RLRM 1.5): a pedigree bull's papers on his breeding value, and every other entire bull sold as beef
+-- (CONFIG.prices). An RLRM without that interface (before 1.5) prices the pack from animals.xml alone.
 --
 -- Console:  cowVariants          re-check every adult cattle animal now and report the counts
---           cowVariantsWeights   every beef animal's weight against its breed's, the level and value factor
+--           cowVariantsWeights   every beef animal's weight against its breed's, the level and pedigree factor
 -- =============================================================================
 
 CowVariants = {
@@ -137,10 +141,16 @@ CowVariants.CONFIG = {
     cowSpringingFrom = 85,      -- a dry cow bags up again close to calving
     pedigree = {
         minAge = 24,
-        minGenetics = 0.8,      -- RLRM "Very Good" overall genetics or better
+        -- RLRM "Extremely Good" overall genetics (RLGenetics.OVERALL_THRESHOLDS[1]): made really hard (user,
+        -- 2026-12-19). Very Good (0.8) let about 73 % of premium-dealer bulls through; Extremely Good lets about
+        -- 1 in 4,000, so a pedigree bull is bred, not bought: a herd started from premium-dealer stock and bred to
+        -- its best bull each year has most of its bull calves there after 5-10 years (calves inherit the parents'
+        -- mean +- 0.15, BreedingMath).
+        minGenetics = 0.95,
         -- of the bulls with the genetics, the share that also have the type (conformation) for it - fixed per
-        -- bull by his herd and ID number, so selective breeding can't make every bull one (user, 2026-10-30)
-        typeChance = 0.25,
+        -- bull by his herd and ID number, so selective breeding can't make every bull one (user, 2026-10-30);
+        -- 1 in 10 (was 1 in 4) from 2026-12-19
+        typeChance = 0.1,
         -- His size comes from his own slot, not a scale at runtime. Tested in game (2026-10-22/23), a
         -- scale on the animal's root node holds but breaks his animation; on cattleSkeleton the engine
         -- resets it, on cow_root_skin_jnt the animation does.
@@ -182,7 +192,8 @@ CowVariants.CONFIG = {
         -- lean below leanBelow x its low end, heavy from heavyFrom x its high end. Steers have the same
         -- line: a well-fed steer of average genetics settles about 6 % over his target (growth against
         -- RLRM's hourly pull-down; in 1.4.3 on every days-per-month setting, in 1.4.2 at 1 day a month),
-        -- so a lower line made every such steer heavy (2026-11-29, blender/sim_cattle_weight_dpp.py)
+        -- so a lower line made every such steer heavy (2026-11-29, blender/sim_cattle_weight_dpp.py).
+        -- On RLRM 1.5 the band is RLRM's own weight-for-age curve for the breed (animals.xml <growth>)
         weight = { leanBelow = 0.92, heavyFrom = 1.08, steerHeavyFrom = 1.08 },
         -- where cattleAngusBull.i3d had the collar and bum ID, at the stock size (x the size of the slot)
         bullAccessories = {
@@ -229,20 +240,25 @@ CowVariants.CONFIG = {
         babySlot = 9, walkBabySlot = 4, walkBabyFrom = 2, bigBabySlot = 26, bigBabyFrom = 3,
     },
 
-    -- Sale value x this on top of RLRM's (the per-kg ladder in animals.xml prices a standard animal)
+    -- On top of RLRM's values, through RealisticLivestockAPI.adjustAnimalValues (RLRM 1.5's supported way for a
+    -- pack to change an animal's meat, breeding and production values: every sale, the dealer's ask, payouts
+    -- and RLRM's value displays see it). RLRM prices breeding stock and weight itself - the higher of an
+    -- animal's meat value and its breeding value, a bull's from his genetics; meat per kg of the breed's
+    -- finish weight (animals.xml) - so a heavy body is paid through its weight alone.
     prices = {
-        -- a pedigree bull sells as breeding stock: x atMin at Very Good overall genetics (0.8), up to
-        -- x atMax at the best (1.0), on top of RLRM's own meat-quality term (about +35% / +70% there);
-        -- the full premium until fullUntil months, none by endAge (RLRM's last breeding month for a bull).
-        -- atMax 2: the best bull about twice a Very Good one, as at real Irish society sales (2026)
-        pedigree = { atMin = 1.5, atMax = 2.0, fullUntil = 84, endAge = 132 },
-        -- a beef animal on the heavy model is paid for every kg over its breed's band (RLRM's weight
-        -- term only pays ~40% of a kg, so weightExponent tops it up) and grade more per kg, up to maxRatio
-        -- x the band's top (x1.34 at most): where RLRM's best metabolism gene settles a grown animal (its
-        -- target x 1.3). That gene also grows a calf 2.3x as fast, to twice its age's weight, and RLRM
-        -- already pays for its genes - uncapped, a top-genetics herd's calves sold for about twice over
-        -- (x1.8-2.0, 2026-12-01)
-        heavy = { grade = 0.15, weightExponent = 0.6, maxRatio = 1.3 },
+        -- a pedigree bull's papers, a registered bull over a commercial one of the same genetics: his
+        -- breeding value x atMin at the pedigree minimum (CONFIG.pedigree.minGenetics, Extremely Good), up to
+        -- x atMax at the best (1.0); the full premium until fullUntil months, none by endAge (RLRM's last
+        -- breeding month for a bull).
+        -- on = "breeding": the papers pay when he sells as a breeder (worth more as one than as beef);
+        -- on = "all": his meat value too, so he always sells x the premium. pedigree = false: no premium.
+        -- 2026-12-19, blender/rlrm150_prices
+        pedigree = { atMin = 1.15, atMax = 1.3, fullUntil = 84, endAge = 132, on = "breeding" },
+        -- an entire bull that isn't a pedigree bull sells as beef: RLRM 1.5 gives every entire bull with
+        -- better than average genetics a breeding value (up to 4.4x his breed's meat value, from birth),
+        -- which priced good-genetics bull calves and store bulls as breeding stock. His breeding value is
+        -- held at his meat value instead. false: RLRM's breeding value. 2026-12-19, blender/bull_meat
+        commercialBullsAtMeat = true,
         skipBreeds = { WATER_BUFFALO = true },
     },
 }
@@ -252,6 +268,23 @@ local function stageFor(stages, age)
         if age >= s.minAge then return s.stage end
     end
     return stages[#stages].stage
+end
+
+
+--- The animal's breed, from its subtype. RLRM's animal.breed is only right on the machine that made the animal:
+--- an MP client gets every animal as Animal.new() (subtype 1, so the breed of subtype 1 - the Swiss Brown cow)
+--- filled in by readStream, which sets the subtype but never the breed (RLRM 1.4.3.0 and 1.5.0.0-dev.3,
+--- AnimalSerialization.readStream). So on every client - on a dedicated server, every player - each animal was a
+--- Swiss Brown here: no beef bodies or sizes, beef calves in the dairy coat, Swiss Brown horns (2026-12-19).
+--- animal.breed only for a table without a subtype (a map decoration animal).
+function CowVariants.breedOf(animal)
+    local index = animal.subTypeIndex
+    local system = g_currentMission ~= nil and g_currentMission.animalSystem or nil
+    if index ~= nil and system ~= nil then
+        local subType = system:getSubTypeByIndex(index)
+        if subType ~= nil and subType.breed ~= nil then return subType.breed end
+    end
+    return animal.breed
 end
 
 
@@ -288,7 +321,8 @@ function CowVariants.typeRoll(animal)
 end
 
 
---- An entire bull old enough with Very Good genetics (or better) and the type for it (CONFIG typeChance).
+--- An entire bull old enough with the genetics (CONFIG.pedigree.minGenetics: Extremely Good) and the type for it
+--- (CONFIG typeChance).
 function CowVariants.isPedigree(animal)
     local cfg = CowVariants.CONFIG.pedigree
     return animal.gender == "male" and not animal.isCastrated and (animal.age or 0) >= cfg.minAge
@@ -326,7 +360,27 @@ end
 
 --- The beef breed config of an animal, nil for the dairy (and other) breeds.
 function CowVariants.beefBreed(animal)
-    return CowVariants.CONFIG.beef.breeds[animal.breed or ""]
+    return CowVariants.CONFIG.beef.breeds[CowVariants.breedOf(animal) or ""]
+end
+
+
+--- RLRM 1.5's weight-for-age curve (RLWeightCurve), nil on RLRM 1.4 (which grows animals its own way).
+local function weightCurve()
+    local rlrm = FS25_RealisticLivestockRM
+    local curve = rlrm ~= nil and rlrm.RLWeightCurve or nil
+    if curve ~= nil and curve.weightAt ~= nil then return curve end
+    return nil
+end
+
+
+--- A weight off RLRM 1.5's curve: RLWeightCurve.weightAt(subType, target, age, metabolism, castrated), nil on
+--- RLRM 1.4 or when it can't say.
+local function curveWeightAt(subType, target, age, metabolism, castrated)
+    local curve = weightCurve()
+    if curve == nil or target == nil then return nil end
+    local ok, weight = pcall(curve.weightAt, subType, target, math.max(age, 0), metabolism or 1, castrated == true)
+    if ok and type(weight) == "number" then return weight end
+    return nil
 end
 
 
@@ -347,7 +401,15 @@ end
 --- age, the high end at the next month. (Both at its age made a well-fed calf of average genetics heavy
 --- for most of every month until about 12 months old - up to x2.3 on its price in its first month,
 --- and the heavy body from 6 months - 2026-12-01.)
+--- RLRM 1.5 grows every animal along one weight-for-age curve (the subtype's growth curve, else a straight
+--- line; cows as fast as bulls, steers 1.15x along it) and spawns dealer stock on it +-15 %, so there the
+--- band is that curve for the breed at average genetics: at its age and at the next month.
 function CowVariants.expectedWeight(animal, subType)
+    local age, steer = animal.age or 0, animal.isCastrated == true
+    local low = curveWeightAt(subType, subType.targetWeight, age, 1, steer)
+    local high = curveWeightAt(subType, subType.targetWeight, age + 1, 1, steer)
+    if low ~= nil and high ~= nil then return low, high end
+
     local target, minWeight = subType.targetWeight, subType.minWeight or 0
     local adultMonth = (subType.reproductionMinAgeMonth or 12) * 1.5
     local age = math.max(animal.age or 0, 0)
@@ -364,9 +426,23 @@ end
 --- little over that target - most for a steer, about 6 % - and in 1.4.3 the same on every days-per-month
 --- setting. A dealer animal spawns on a straight line for age (no 0.6 for cows, +-15 %), so an adult can
 --- stand up to ~1.3x its breed's weight there and drops the rest within a day or two in the pen.
-function CowVariants.settledWeight(animal, subType)
-    local weight = animal.weight
+--- RLRM 1.5 holds a well-fed animal on its own curve (its metabolism-moved target and pace) and takes anything
+--- over it back off (RLWeightCurve.stepHour), young stock too. One on its curve (or over it) settles where its
+--- curve is by the end of this month - the same end of the month the band's top is for, so its body doesn't
+--- change part way through a month; one behind its curve counts at its weight now.
+--- weightNow: another weight than the animal's (the one an MP client has, CowVariants.clientWeightStale).
+function CowVariants.settledWeight(animal, subType, weightNow)
+    local weight = weightNow or animal.weight
     local target = animal.targetWeight or subType.targetWeight
+    local metabolism = animal.genetics ~= nil and animal.genetics.metabolism or 1
+    local age = animal.age or 0
+    local own = curveWeightAt(subType, target, age + 1, metabolism, animal.isCastrated)
+    if own ~= nil then
+        local now = curveWeightAt(subType, target, age, metabolism, animal.isCastrated)
+        if now ~= nil and weight >= now * 0.97 then return own end
+        return math.min(weight, own)
+    end
+
     if weight <= target then return weight end
 
     local adultMonth = (subType.reproductionMinAgeMonth or 12) * 1.5
@@ -386,48 +462,77 @@ end
 --- has the normal body at the dealer and keeps it while it loses the extra in the pen. (Lean stays on the
 --- weight now: an animal with a poor metabolism gene settles well under its breed, and shouldn't look lean
 --- before it is.) Leaves the band and the settled weight on the animal (cvWeightBand, cvSettledWeight) for
---- priceFactor and the console.
-function CowVariants.weightLevel(animal)
+--- the console. It picks the body only: a heavy animal is paid through its weight by RLRM itself.
+--- weightNow: the level at another weight than the animal's (nothing left on the animal).
+function CowVariants.weightLevel(animal, weightNow)
     local cfg = CowVariants.CONFIG.beef.weight
+    local weight = weightNow or animal.weight
     local ok, subType = pcall(animal.getSubType, animal)
-    if not ok or subType == nil or subType.targetWeight == nil or animal.weight == nil then return "normal" end
+    if not ok or subType == nil or subType.targetWeight == nil or weight == nil then return "normal" end
 
     local low, high = CowVariants.expectedWeight(animal, subType)
     if low <= 0 then return "normal" end
-    local settled = CowVariants.settledWeight(animal, subType)
-    animal.cvWeightBand, animal.cvSettledWeight = { low, high }, settled
-    if animal.weight < low * cfg.leanBelow then return "lean" end
+    local settled = CowVariants.settledWeight(animal, subType, weight)
+    if weightNow == nil then animal.cvWeightBand, animal.cvSettledWeight = { low, high }, settled end
+    if weight < low * cfg.leanBelow then return "lean" end
     if settled >= high * (animal.isCastrated and cfg.steerHeavyFrom or cfg.heavyFrom) then return "heavy" end
     return "normal"
 end
 
 
---- What RLRM's sale value is multiplied by: a pedigree bull's breeding value, a heavy beef animal's
---- weight and grade premium, 1 for everything else. Heavy is judged and paid on the weight the animal
---- settles at (CowVariants.weightLevel), so a dealer animal that's only heavy for now isn't paid for it.
-function CowVariants.priceFactor(animal)
+--- A pedigree bull's premium on his values (CONFIG.prices.pedigree), 1 for every other animal.
+function CowVariants.pedigreeFactor(animal)
     local cfg = CowVariants.CONFIG.prices
-    if animal.animalTypeIndex ~= AnimalType.COW or cfg.skipBreeds[animal.breed or ""] then return 1 end
-
-    if CowVariants.isPedigree(animal) then
-        local p, minGenetics = cfg.pedigree, CowVariants.CONFIG.pedigree.minGenetics
-        local g = math.min((geneticsFactor(animal) - minGenetics) / (1 - minGenetics), 1)
-        local fade = math.min(math.max((p.endAge - (animal.age or 0)) / (p.endAge - p.fullUntil), 0), 1)
-        return 1 + (p.atMin + (p.atMax - p.atMin) * g - 1) * fade
+    local p = cfg.pedigree
+    if not p or animal.animalTypeIndex ~= AnimalType.COW or cfg.skipBreeds[CowVariants.breedOf(animal) or ""]
+            or not CowVariants.isPedigree(animal) then
+        return 1
     end
+    local minGenetics = CowVariants.CONFIG.pedigree.minGenetics
+    local g = math.min((geneticsFactor(animal) - minGenetics) / (1 - minGenetics), 1)
+    local fade = math.min(math.max((p.endAge - (animal.age or 0)) / (p.endAge - p.fullUntil), 0), 1)
+    return 1 + (p.atMin + (p.atMax - p.atMin) * g - 1) * fade
+end
 
-    if CowVariants.beefBreed(animal) ~= nil and CowVariants.weightLevel(animal) == "heavy" then
-        local h = cfg.heavy
-        local over = math.min(animal.cvSettledWeight / animal.cvWeightBand[2], h.maxRatio or math.huge)
-        return (1 + h.grade) * over ^ h.weightExponent
+
+--- An entire bull that isn't a pedigree bull (CONFIG.prices.commercialBullsAtMeat): he sells as beef. Water
+--- buffalo (CONFIG.prices.skipBreeds) keep RLRM's values.
+function CowVariants.isCommercialBull(animal)
+    local cfg = CowVariants.CONFIG.prices
+    return cfg.commercialBullsAtMeat == true and animal.animalTypeIndex == AnimalType.COW
+        and animal.gender == "male" and not animal.isCastrated
+        and not cfg.skipBreeds[CowVariants.breedOf(animal) or ""] and not CowVariants.isPedigree(animal)
+end
+
+
+--- The pack's RealisticLivestockAPI.adjustAnimalValues (Utils.overwrittenFunction, installed each loadMap by
+--- CowVariants.installValueHook). values = { meat, breeding, production } from RLRM; a commercial bull's
+--- breeding value held at his meat value (CowVariants.isCommercialBull); a pedigree bull's breeding value
+--- (on = "all": and his meat value) x his premium. RLRM recomposes the herd value and sale price from what
+--- this returns, and keeps its own value for any part that isn't a number here.
+function CowVariants.adjustValues(animal, superFunc, values, info)
+    values = superFunc(animal, values, info)
+    if type(values) ~= "table" then return values end
+    local okBull, commercial = pcall(CowVariants.isCommercialBull, animal)
+    if okBull and commercial == true then
+        if type(values.breeding) == "number" and type(values.meat) == "number" and values.breeding > values.meat then
+            values.breeding = values.meat
+        end
+        return values
     end
-    return 1
+    local ok, factor = pcall(CowVariants.pedigreeFactor, animal)
+    if not ok or type(factor) ~= "number" or factor ~= factor or factor <= 0 or factor == 1 then return values end
+    if type(values.breeding) == "number" then values.breeding = values.breeding * factor end
+    if CowVariants.CONFIG.prices.pedigree.on == "all" and type(values.meat) == "number" then
+        values.meat = values.meat * factor
+    end
+    return values
 end
 
 
 --- The dairy height class of an animal (CONFIG.dairy.breeds), nil for the beef (and other) breeds.
 function CowVariants.dairyBreed(animal)
-    return CowVariants.CONFIG.dairy.breeds[animal.breed or ""]
+    return CowVariants.CONFIG.dairy.breeds[CowVariants.breedOf(animal) or ""]
 end
 
 
@@ -446,10 +551,11 @@ end
 local function chooseBody(animal)
     local cfg = CowVariants.CONFIG
     local age = animal.age or 0
+    local breed = CowVariants.breedOf(animal)
 
     -- Highland: the calf and adult models carry the bull's body (steers keep it, as on the old bull
     -- models); a cow shows the stock body ("F_highland" names no node)
-    if animal.breed == "HIGHLAND" then
+    if breed == "HIGHLAND" then
         local male = animal.gender == "male"
         return { body = male and HIGHLAND_BULL or "F_highland", parts = {}, male = male,
                  steer = male and animal.isCastrated == true, highland = true }
@@ -458,7 +564,7 @@ local function chooseBody(animal)
     -- water buffalo, Brahman: the cow's adult model carries the bull body and parts, the calf and baby models
     -- the bull calf's on their stock body; a cow shows the stock body ("F_plain" names no node). Each model
     -- shows the parts it has (a calf model hasn't the bull body: its stock body stays)
-    local bull = PLAIN_BULLS[animal.breed]
+    local bull = PLAIN_BULLS[breed or ""]
     if bull ~= nil then
         local male = animal.gender == "male"
         local steer = male and animal.isCastrated == true
@@ -542,7 +648,7 @@ end
 --- A beef breed with a coat (CONFIG.beef.hair) adds its body's "<body>_hair" (a heifer baby's stock body: C_baby_hair).
 function CowVariants.choose(animal)
     local choice = chooseBody(animal)
-    if choice.beef and CowVariants.CONFIG.beef.hair[animal.breed or ""] then
+    if choice.beef and CowVariants.CONFIG.beef.hair[CowVariants.breedOf(animal) or ""] then
         table.insert(choice.parts, choice.body .. "_hair")
     end
     return choice
@@ -1181,7 +1287,7 @@ function CowVariants.dairyStep(animal)
     else
         stage = stageFor(cfg.cowStages, animal.age or 0)
     end
-    local height = cfg.dairy.breeds[animal.breed or ""] or "large"
+    local height = cfg.dairy.breeds[CowVariants.breedOf(animal) or ""] or "large"
     return (cfg.dairy.stageStep[stage] or 0) + (cfg.dairy.heightStep[height] or 0)
 end
 
@@ -1252,6 +1358,60 @@ function CowVariants.checkSlots(placeable)
 end
 
 
+-- ---------------------------------------------------------------------------
+-- Multiplayer: the weight a client has
+-- ---------------------------------------------------------------------------
+-- Every body the pack shows comes from RLRM's animal fields, and RLRM keeps them the same on every machine -
+-- age, pregnancy and lactation move on each machine in step - all but the weight: RLRM changes it on the server
+-- only (the base game's PlaceableHusbandryAnimals:updateOutput -> updateHealth -> RLRM's updateWeight, server
+-- side) and sends it with the whole animal, when a player joins and when the server sends a pen again (an animal
+-- added, removed or marked dirty). So on a client a growing beef animal's weight stood still while its age moved
+-- on, and it turned lean there while it was normal on the host. The server keeps the weight it last sent of each
+-- animal (a wrap of RLRM's Animal:writeStream, installHooks) and, each day, marks an animal dirty when that weight
+-- gives another body than its weight now - at its age now, as the client works it out: RLRM sends its pen to
+-- every player again through its own sync. Every machine redraws a pen's bodies when it arrives
+-- (CowVariants:onClustersUpdated), the host as its players, so they all change at the same moment.
+
+--- Would a client, with the weight it was last sent of this animal, show another body than its weight now gives?
+--- Only the bodies that go by weight: a beef animal from 6 months, a dairy calf 6-12 months.
+function CowVariants.clientWeightStale(animal)
+    local sent, weight = animal.cvSentWeight, animal.weight
+    if sent == nil or weight == nil or sent == weight then return false end
+    if (animal.age or 0) < CowVariants.CONFIG.calf.minAge then return false end
+    if CowVariants.beefBreed(animal) == nil and CowVariants.calfAge(animal) == nil then return false end
+    return CowVariants.weightLevel(animal, sent) ~= CowVariants.weightLevel(animal, weight)
+end
+
+
+--- On the server: mark every cattle animal dirty whose players have a stale body (clientWeightStale); RLRM sends
+--- its pen again. The number marked.
+function CowVariants.resyncWeights()
+    if g_server == nil then return 0 end
+    local marked = 0
+    forEachCow(function(animal)
+        local ok, stale = pcall(CowVariants.clientWeightStale, animal)
+        if ok and stale and animal.setDirty ~= nil then
+            animal:setDirty()
+            marked = marked + 1
+        end
+    end)
+    return marked
+end
+
+
+--- A pen (or a trailer) RLRM has just sent or received again - the AnimalClusterUpdateEvent message, on the server
+--- when it sends one and on every client when it arrives: its cattle's bodies from what they are now.
+function CowVariants:onClustersUpdated(_, animals)
+    if type(animals) ~= "table" then return end
+    for _, animal in ipairs(animals) do
+        if type(animal) == "table" and animal.animalTypeIndex == AnimalType.COW and animal.visualAnimal ~= nil then
+            local ok, err = pcall(CowVariants.refresh, animal, false)
+            if not ok then print(string.format("%s refresh error: %s", TAG, tostring(err))) end
+        end
+    end
+end
+
+
 local function sweep()
     forEachCowPen(function(placeable, animals)
         local ok, err = pcall(CowVariants.checkSlots, placeable)
@@ -1261,6 +1421,8 @@ local function sweep()
             if not ok then print(string.format("%s refresh error: %s", TAG, tostring(err))) end
         end
     end)
+    local ok, err = pcall(CowVariants.resyncWeights)
+    if not ok then print(string.format("%s weight resync error: %s", TAG, tostring(err))) end
 end
 
 
@@ -1340,19 +1502,8 @@ function CowVariants:installHooks()
         print(TAG .. " RLRM's Animal class not found - pedigree bulls and beef sizes stay on the stock slots")
     end
 
-    -- Prices: every sale, the dealer (its markup is on this) and the value RLRM shows go through
-    -- Animal:getSellPrice.
-    if animalClass ~= nil and animalClass.getSellPrice ~= nil then
-        local getSellPrice = animalClass.getSellPrice
-        animalClass.getSellPrice = function(animal, ...)
-            local price = getSellPrice(animal, ...)
-            local ok, factor = pcall(CowVariants.priceFactor, animal)
-            if ok and type(price) == "number" and type(factor) == "number" and factor == factor and factor > 0 then
-                return price * factor
-            end
-            return price
-        end
-    end
+    -- Prices: nothing here - the pedigree premium goes on RLRM's own interface for packs each loadMap
+    -- (CowVariants.installValueHook).
 
     -- A pedigree bull's line in RLRM's info lists (Animal:addInfos) and its look-at box (Animal:showInfo).
     if animalClass ~= nil and animalClass.addInfos ~= nil then
@@ -1370,6 +1521,19 @@ function CowVariants:installHooks()
             if box ~= nil then pcall(CowVariants.showPedigreeInfo, animal, box) end
             return result
         end
+    end
+
+    -- Multiplayer: the weight each animal was last sent with (every RLRM stream of an animal - a player joining, a
+    -- pen sent again, bought, moved, born - goes through Animal:writeStream). CowVariants.clientWeightStale
+    if animalClass ~= nil and animalClass.writeStream ~= nil then
+        local writeStream = animalClass.writeStream
+        animalClass.writeStream = function(animal, ...)
+            local result = writeStream(animal, ...)
+            if type(animal) == "table" then animal.cvSentWeight = animal.weight end
+            return result
+        end
+    else
+        print(TAG .. " RLRM's Animal:writeStream not found - MP players' weight bodies follow RLRM's own pen updates only")
     end
 
     -- Castration: the player who did it mutates the animal, then calls sendEvent; every other
@@ -1422,6 +1586,22 @@ end
 -- Mod event listener
 -- ---------------------------------------------------------------------------
 
+--- The pedigree premium on RealisticLivestockAPI.adjustAnimalValues, RLRM's supported way for a pack to change an
+--- animal's values (API_VERSION 2, RLRM 1.5). RLRM rebuilds the API table on every map load, so this goes on
+--- again each loadMap, on every machine, as the API asks; once per table. False on an RLRM without it.
+function CowVariants.installValueHook()
+    local api = RealisticLivestockAPI
+    if type(api) ~= "table" or (tonumber(api.API_VERSION) or 0) < 2 or type(api.adjustAnimalValues) ~= "function" then
+        return false
+    end
+    if CowVariants.valueHookApi ~= api then
+        api.adjustAnimalValues = Utils.overwrittenFunction(api.adjustAnimalValues, CowVariants.adjustValues)
+        CowVariants.valueHookApi = api
+    end
+    return true
+end
+
+
 function CowVariants:loadMap(_)
     if not self.hooksInstalled then
         if self:installHooks() then
@@ -1433,8 +1613,18 @@ function CowVariants:loadMap(_)
         end
     end
 
+    if CowVariants.installValueHook() then
+        print(TAG .. " pedigree premium and commercial bulls at meat value on RealisticLivestockAPI.adjustAnimalValues")
+    else
+        print(TAG .. " RealisticLivestockAPI 2 not found (RLRM before 1.5) - prices from animals.xml alone, no pedigree premium")
+    end
+
     g_messageCenter:subscribe(MessageType.DAY_CHANGED, sweep, self)
     g_messageCenter:subscribe(MessageType.PERIOD_CHANGED, sweep, self)
+    -- a pen sent again (MP: new weights reach the players) - its cattle's bodies redrawn on every machine
+    if AnimalClusterUpdateEvent ~= nil then
+        g_messageCenter:subscribe(AnimalClusterUpdateEvent, self.onClustersUpdated, self)
+    end
 
     addConsoleCommand("cowVariants", "Re-check the body/udder/male parts of every adult cattle animal and report the counts",
         "consoleCommandVariants", self)
@@ -1518,10 +1708,10 @@ function CowVariants:consoleCommandWeights()
         local band = animal.cvWeightBand or { 0, 0 }
         local calfStep = CowVariants.calfStep(animal)
         local step = calfStep ~= nil and string.format("calf %d", calfStep) or string.format("step %+d", CowVariants.beefStep(animal))
-        table.insert(lines, string.format("  %-20s %-6s %3dm %7.1f kg (settles %7.1f)  normal %4.0f-%4.0f kg  %-6s %-7s slot %s  value x%.2f",
-            tostring(animal.breed), tostring(animal.gender), animal.age or 0, animal.weight or 0,
+        table.insert(lines, string.format("  %-20s %-6s %3dm %7.1f kg (settles %7.1f)  normal %4.0f-%4.0f kg  %-6s %-7s slot %s  pedigree x%.2f",
+            tostring(CowVariants.breedOf(animal)), tostring(animal.gender), animal.age or 0, animal.weight or 0,
             animal.cvSettledWeight or animal.weight or 0, band[1], band[2],
-            level, step, tostring(animal.visualAnimalIndex), CowVariants.priceFactor(animal)))
+            level, step, tostring(animal.visualAnimalIndex), CowVariants.pedigreeFactor(animal)))
     end)
     table.sort(lines)
     local w = CowVariants.CONFIG.beef.weight
@@ -1549,7 +1739,7 @@ function CowVariants:consoleCommandYoung()
                 local model = slot ~= nil and cowType ~= nil and cowType.animals[slot] ~= nil and cowType.animals[slot].filename or "-"
                 if slot ~= want then wrong = wrong + 1 end
                 table.insert(lines, string.format("  %-16s %-22s %-6s %2dm  uid %-8s slot %-3s belongs %-3s %s %s",
-                    pen, tostring(animal.breed), tostring(animal.gender), age, tostring(animal.uniqueId), tostring(slot),
+                    pen, tostring(CowVariants.breedOf(animal)), tostring(animal.gender), age, tostring(animal.uniqueId), tostring(slot),
                     tostring(want), slot ~= want and "<<" or "  ", string.match(tostring(model), "[^/]*$")))
             end
         end

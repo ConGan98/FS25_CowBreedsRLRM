@@ -162,7 +162,10 @@ end
 --- then the beef or dairy adult.
 local OWN_PLACEMENT = { HIGHLAND = true, WATER_BUFFALO = true, BRAHMAN = true }
 local function familyOf(animal)
-    if animal == nil or OWN_PLACEMENT[animal.breed] then return nil end
+    if animal == nil then return nil end
+    -- the breed from the animal's subtype (CowVariants.breedOf): RLRM's animal.breed is subtype 1's on MP clients
+    local breed = CowVariants ~= nil and CowVariants.breedOf ~= nil and CowVariants.breedOf(animal) or animal.breed
+    if OWN_PLACEMENT[breed or ""] then return nil end
     local age = animal.age or 0
     if age < 6 then return "baby" end
     if age < 12 then return "calf" end

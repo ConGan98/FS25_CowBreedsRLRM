@@ -114,7 +114,9 @@ end
 local function applyHorns(instance)
     if instance == nil or instance.nodes == nil or instance.animal == nil then return end
     local animal = instance.animal
-    HornSelector.applyToRoot(instance.nodes.root, animal.breed, animal.gender, animal.uniqueId)
+    -- the breed from the animal's subtype (CowVariants.breedOf): RLRM's animal.breed is subtype 1's on MP clients
+    local breed = CowVariants ~= nil and CowVariants.breedOf ~= nil and CowVariants.breedOf(animal) or animal.breed
+    HornSelector.applyToRoot(instance.nodes.root, breed, animal.gender, animal.uniqueId)
 end
 
 function HornSelector:loadMap(name)

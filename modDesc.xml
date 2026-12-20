@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="107">
 	<author>Con_Gan</author>
-	<version>1.3.0.0</version>
+	<version>1.4.0.0</version>
 	<title>
 		<en>Cow Breeds Pack for RLRM</en>
 		<de>Rinderrassen-Paket für RLRM</de>
@@ -17,15 +17,16 @@ Belted Galloway and Irish Moiled have a long, shaggy coat, and the pack's breeds
 For these and the base breeds (Holstein, Brown Swiss, Angus, Hereford, Limousin, Highland):
 - Bull, steer and calf bodies, sized by breed, with lean / normal / heavy builds that follow each animal's weight
 - Calves that grow in steps from newborn to adult
-- Pedigree bulls: top genetics and the right type earn a bigger model and a breeding-stock price
+- Pedigree bulls: rare, bred from the top genetics, with a bigger model and a breeding-stock price
 - Per-breed horns, a monitor collar showing the animal's ID, Irish or UK ear tags (console: cowEarTags IE / UK), and spray marks and bum IDs fitted to each body
 - Male water buffalo and Brahman bodies (Brahman needs the Beans and Alpacas DLC)
-- Sale prices per kg by age, weight and quality
+- Breed values and growth curves for RLRM 1.5: sale prices per kg by age, weight and quality
 - Cattle in livestock trailers look as they do in the pen
+- Multiplayer and dedicated servers: every player sees the same animals
 
 Animals in saves from older versions keep their breed and coat.
 
-Requires Realistic Livestock - Ritter version (FS25_RealisticLivestockRM), tested with 1.4.3.0.]]></en>
+Requires Realistic Livestock - Ritter version (FS25_RealisticLivestockRM) 1.5.0.0 or later.]]></en>
 		<de><![CDATA[Fuegt 13 neue Rinderrassen mit Texturvariationen zu Realistic Livestock RM hinzu.
 
 Milch: Red Holstein, Ayrshire, Jersey, Guernsey, Kerry, Shorthorn Milkers.
@@ -36,15 +37,16 @@ Belted Galloway und Irish Moiled haben ein langes, zotteliges Fell, und die Rass
 Fuer diese und die Basisrassen (Holstein, Braunvieh, Angus, Hereford, Limousin, Highland):
 - Bullen-, Ochsen- und Kalbmodelle in Rassengroessen, mit mageren / normalen / schweren Koerpern, die dem Gewicht des Tieres folgen
 - Kaelber, die stufenweise vom Neugeborenen zum ausgewachsenen Tier wachsen
-- Herdbuchbullen: Top-Genetik und der passende Typ bringen ein groesseres Modell und einen Zuchttierpreis
+- Herdbuchbullen: selten, aus der Top-Genetik gezuechtet, mit groesserem Modell und Zuchttierpreis
 - Rassentypische Hoerner, ein Sensor-Halsband mit der Tiernummer, irische oder britische Ohrmarken (Konsole: cowEarTags IE / UK) sowie an jeden Koerper angepasste Spruehmarkierungen und Nummern am Hinterteil
 - Maennliche Wasserbueffel- und Brahman-Koerper (Brahman benoetigt das Beans and Alpacas DLC)
-- Verkaufspreise pro kg nach Alter, Gewicht und Qualitaet
+- Rassenwerte und Wachstumskurven fuer RLRM 1.5: Verkaufspreise pro kg nach Alter, Gewicht und Qualitaet
 - Rinder im Viehanhaenger sehen aus wie im Stall
+- Mehrspieler und dedizierte Server: alle Spieler sehen dieselben Tiere
 
 Tiere in Spielstaenden aus aelteren Versionen behalten ihre Rasse und ihr Fell.
 
-Benoetigt Realistic Livestock - Ritter version (FS25_RealisticLivestockRM), getestet mit 1.4.3.0.]]></de>
+Benoetigt Realistic Livestock - Ritter version (FS25_RealisticLivestockRM) 1.5.0.0 oder neuer.]]></de>
 	</description>
 	<iconFilename>icon.dds</iconFilename>
 	<multiplayer supported="true"/>
