@@ -1,47 +1,47 @@
 <l10n>
 	<texts>
 			<!-- Fill type names -->
-		<text name="fillType_cow_red_holstein_pack" text="Red Holstein Cow"/>
-		<text name="fillType_bull_red_holstein_pack" text="Red Holstein Bull"/>
-		<text name="fillType_cow_ayrshire_pack" text="Ayrshire Cow"/>
-		<text name="fillType_bull_ayrshire_pack" text="Ayrshire Bull"/>
-		<text name="fillType_cow_charolais_pack" text="Charolais Cow"/>
-		<text name="fillType_bull_charolais_pack" text="Charolais Bull"/>
-		<text name="fillType_cow_shorthorn_pack" text="Shorthorn Cow"/>
-		<text name="fillType_bull_shorthorn_pack" text="Shorthorn Bull"/>
-		<text name="fillType_cow_irishmoiled_pack" text="Irish Moiled Cow"/>
-		<text name="fillType_bull_irishmoiled_pack" text="Irish Moiled Bull"/>
-		<text name="fillType_cow_britishblue_pack" text="British Blue Cow"/>		
-		<text name="fillType_bull_britishblue_pack" text="British Blue Bull"/>	
-		<text name="fillType_cow_beltedgalloway_pack" text="Belted Galloway Cow"/>		
-		<text name="fillType_bull_beltedgalloway_pack" text="Belted Galloway Bull"/>
-		<text name="fillType_cow_redangus_pack" text="Red Angus Cow"/>		
-		<text name="fillType_bull_redangus_pack" text="Red Angus Bull"/>
-		<text name="fillType_cow_simmental_pack" text="Simmental Cow"/>		
-		<text name="fillType_bull_simmental_pack" text="Simmental Bull"/>
-		<text name="fillType_cow_guernsey_pack" text="Guernsey Cow"/>		
-		<text name="fillType_bull_guernsey_pack" text="Guernsey Bull"/>
-		<text name="fillType_cow_jersey_pack" text="Jersey Cow"/>
-		<text name="fillType_bull_jersey_pack" text="Jersey Bull"/>
-		<text name="fillType_cow_kerry_pack" text="Kerry Cow"/>
-		<text name="fillType_bull_kerry_pack" text="Kerry Bull"/>
-		<text name="fillType_cow_shorthornmilkers_pack" text="Shorthorn Milkers Cow"/>
-		<text name="fillType_bull_shorthornmilkers_pack" text="Shorthorn Milkers Bull"/>
+		<text name="fillType_cow_red_holstein_pack" text="Красно-пёстрая голштинская корова"/>
+		<text name="fillType_bull_red_holstein_pack" text="Красно-пёстрый голштинский бык"/>
+		<text name="fillType_cow_ayrshire_pack" text="Айрширская корова"/>
+		<text name="fillType_bull_ayrshire_pack" text="Айрширский бык"/>
+		<text name="fillType_cow_charolais_pack" text="Шароле корова"/>
+		<text name="fillType_bull_charolais_pack" text="Шароле бык"/>
+		<text name="fillType_cow_shorthorn_pack" text="Шортгорнская корова"/>
+		<text name="fillType_bull_shorthorn_pack" text="Шортгорнский бык"/>
+		<text name="fillType_cow_irishmoiled_pack" text="Ирландская Мойлед корова"/>
+		<text name="fillType_bull_irishmoiled_pack" text="Ирландский Мойлед бык"/>
+		<text name="fillType_cow_britishblue_pack" text="Британская голубая корова"/>		
+		<text name="fillType_bull_britishblue_pack" text="Британский голубой бык"/>	
+		<text name="fillType_cow_beltedgalloway_pack" text="Галловейская корова"/>		
+		<text name="fillType_bull_beltedgalloway_pack" text="Галловейский бык"/>
+		<text name="fillType_cow_redangus_pack" text="Красный Ангус корова"/>		
+		<text name="fillType_bull_redangus_pack" text="Красный Ангус бык"/>
+		<text name="fillType_cow_simmental_pack" text="Симментальская корова"/>		
+		<text name="fillType_bull_simmental_pack" text="Симментальский бык"/>
+		<text name="fillType_cow_guernsey_pack" text="Гернзейская корова"/>		
+		<text name="fillType_bull_guernsey_pack" text="Гернзейский бык"/>
+		<text name="fillType_cow_jersey_pack" text="Джерсейская корова"/>
+		<text name="fillType_bull_jersey_pack" text="Джерсейский бык"/>
+		<text name="fillType_cow_kerry_pack" text="Керри корова"/>
+		<text name="fillType_bull_kerry_pack" text="Керри бык"/>
+		<text name="fillType_cow_shorthornmilkers_pack" text="Шортгорнская молочная корова"/>
+		<text name="fillType_bull_shorthornmilkers_pack" text="Шортгорнский молочный бык"/>
 
 		<!-- Breed display names -->
-		<text name="breed_red_holstein_pack" text="Red Holstein"/>
-		<text name="breed_ayrshire_pack" text="Ayrshire"/>
-		<text name="breed_charolais_pack" text="Charolais"/>
-		<text name="breed_shorthorn_pack" text="Shorthorn"/>
-		<text name="breed_irishmoiled_pack" text="Irish Moiled"/>
-		<text name="breed_beltedgalloway_pack" text="Belted Galloway"/>
-		<text name="breed_britishblue_pack" text="British Blue"/>
-		<text name="breed_redangus_pack" text="Red Angus"/>
-		<text name="breed_simmental_pack" text="Simmental"/>
-		<text name="breed_guernsey_pack" text="Guernsey"/>
-		<text name="breed_jersey_pack" text="Jersey"/>
-		<text name="breed_kerry_pack" text="Kerry"/>
-		<text name="breed_shorthornmilkers_pack" text="Shorthorn Milkers"/>
+		<text name="breed_red_holstein_pack" text="Красно-пёстрая голштинская"/>
+		<text name="breed_ayrshire_pack" text="Айрширская"/>
+		<text name="breed_charolais_pack" text="Шароле"/>
+		<text name="breed_shorthorn_pack" text="Шортгорнская"/>
+		<text name="breed_irishmoiled_pack" text="Ирландский Мойлед"/>
+		<text name="breed_beltedgalloway_pack" text="Галловейская"/>
+		<text name="breed_britishblue_pack" text="Британская голубая"/>
+		<text name="breed_redangus_pack" text="Красный Ангус"/>
+		<text name="breed_simmental_pack" text="Симментальская"/>
+		<text name="breed_guernsey_pack" text="Гернзейская"/>
+		<text name="breed_jersey_pack" text="Джерсейская"/>
+		<text name="breed_kerry_pack" text="Керри"/>
+		<text name="breed_shorthornmilkers_pack" text="Шортгорнская молочная"/>
 		<!-- The pedigree bull line in the animal info boxes (Script/CowVariants.lua) -->
 		<text name="cvb_ui_pedigree" text="Родословная"/>
 	</texts>
